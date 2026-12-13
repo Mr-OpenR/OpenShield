@@ -3,7 +3,7 @@
 <h1 align="center">OpenShield</h1>
 
 <p align="center">
-<b>Free, open-source ad blocker for Android, Android TV, Windows and Linux.</b><br>
+<b>Free, open-source ad blocker for Android, Android TV, HarmonyOS, Windows and Linux.</b><br>
 No root · No account · No tracking · MIT License
 </p>
 
@@ -24,6 +24,7 @@ The app is available in **English, Arabic and Chinese**.
 |---|---|---|
 | 📱 Android phone / tablet (5.0+) | [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android.md) · [العربية](docs/ar/android.md) · [中文](docs/zh/android.md) |
 | 📺 Android TV / Google TV / Fire TV | same [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) · [中文](docs/zh/android-tv.md) |
+| 🟥 Huawei / HarmonyOS 2–4 · HarmonyOS NEXT | same [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) (NEXT: no-install method) | [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) · [中文](docs/zh/harmonyos.md) |
 | 🪟 Windows 10 / 11 (64-bit) | [**OpenShield-Windows.exe**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows.exe) | [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) · [中文](docs/zh/windows.md) |
 | 🐧 Linux (64-bit x86) | [**OpenShield-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz) | [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) · [中文](docs/zh/linux.md) |
 
@@ -62,7 +63,8 @@ docs/         Guides: en / ar / zh
 - **Android:** open `android/` in Android Studio → *Build APK*, or `cd android && ./gradlew assembleRelease` (JDK 17 + Android SDK).
 - **Windows / Linux:** `python3 desktop/openshield.py` runs directly (Python 3.8+). To build the single-file program:
   `pip install pyinstaller certifi` then see `.github/workflows/build.yml`.
-- **Release:** push a tag like `v1.0.1` and GitHub builds all apps and publishes a release.
+- **Release:** update `VERSION`, then push a commit whose message contains `[release]` (or push a tag like `v1.0.1`).
+  GitHub builds all apps and publishes the release.
 
 ## License
 

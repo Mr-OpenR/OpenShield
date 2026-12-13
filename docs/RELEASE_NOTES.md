@@ -6,6 +6,7 @@ Free, open-source ad blocker — MIT License · مانع إعلانات مجان
 |---|---|---|
 | 📱 Android 5.0+ | `OpenShield-Android.apk` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/android.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/android.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/android.md) |
 | 📺 Android TV / Google TV / Fire TV | `OpenShield-Android.apk` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/android-tv.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/android-tv.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/android-tv.md) |
+| 🟥 Huawei HarmonyOS 2–4 / NEXT | `OpenShield-Android.apk` (NEXT: no-install method) | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/harmonyos.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/harmonyos.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/harmonyos.md) |
 | 🪟 Windows 10/11 | `OpenShield-Windows.exe` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/windows.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/windows.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/windows.md) |
 | 🐧 Linux x86_64 | `OpenShield-Linux-x86_64.tar.gz` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/linux.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/linux.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/linux.md) |
 

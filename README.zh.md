@@ -3,7 +3,7 @@
 <h1 align="center">OpenShield</h1>
 
 <p align="center">
-<b>适用于 Android、Android TV、Windows 和 Linux 的免费开源广告拦截器。</b><br>
+<b>适用于 Android、Android TV、鸿蒙 HarmonyOS、Windows 和 Linux 的免费开源广告拦截器。</b><br>
 无需 Root · 无需账号 · 无跟踪 · MIT 许可证
 </p>
 
@@ -23,6 +23,7 @@ OpenShield 在**整个系统范围内**拦截广告、跟踪器和已知恶意�
 |---|---|---|
 | 📱 安卓手机 / 平板（5.0+） | [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [中文](docs/zh/android.md) · [English](docs/en/android.md) · [العربية](docs/ar/android.md) |
 | 📺 安卓电视 / Google TV / Fire TV | 同一个 [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [中文](docs/zh/android-tv.md) · [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) |
+| 🟥 华为 / 鸿蒙 2–4 · 纯血鸿蒙 NEXT | 同一个 [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk)（NEXT：免安装方案） | [中文](docs/zh/harmonyos.md) · [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) |
 | 🪟 Windows 10 / 11（64 位） | [**OpenShield-Windows.exe**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows.exe) | [中文](docs/zh/windows.md) · [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) |
 | 🐧 Linux（64 位 x86） | [**OpenShield-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz) | [中文](docs/zh/linux.md) · [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) |
 
@@ -50,7 +51,7 @@ OpenShield 没有任何服务器。应用只会连接你选择的 DNS 服务器�
 
 - **Android：** 用 Android Studio 打开 `android/` → *Build APK*，或运行 `cd android && ./gradlew assembleRelease`。
 - **Windows / Linux：** `python3 desktop/openshield.py` 可直接运行（Python 3.8+）。
-- **发布新版本：** 推送类似 `v1.0.1` 的标签，GitHub 会自动构建所有应用并发布。
+- **发布新版本：** 修改 `VERSION` 文件，然后推送提交信息中包含 `[release]` 的提交（或推送类似 `v1.0.1` 的标签），GitHub 会自动构建并发布。
 
 ## 许可证
 

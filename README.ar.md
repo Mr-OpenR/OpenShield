@@ -5,7 +5,7 @@
 <h1 align="center">OpenShield</h1>
 
 <p align="center">
-<b>مانع إعلانات مجاني ومفتوح المصدر لأندرويد و Android TV و Windows و Linux.</b><br>
+<b>مانع إعلانات مجاني ومفتوح المصدر لأندرويد و Android TV و HarmonyOS و Windows و Linux.</b><br>
 بدون روت · بدون حساب · بدون تتبع · رخصة MIT
 </p>
 
@@ -26,6 +26,7 @@
 |---|---|---|
 | 📱 هاتف / جهاز لوحي أندرويد (5.0+) | [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [العربية](docs/ar/android.md) · [English](docs/en/android.md) · [中文](docs/zh/android.md) |
 | 📺 Android TV / Google TV / Fire TV | نفس الملف [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [العربية](docs/ar/android-tv.md) · [English](docs/en/android-tv.md) · [中文](docs/zh/android-tv.md) |
+| 🟥 هواوي / HarmonyOS 2–4 · HarmonyOS NEXT | نفس الملف [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) (NEXT: طريقة بدون تثبيت) | [العربية](docs/ar/harmonyos.md) · [English](docs/en/harmonyos.md) · [中文](docs/zh/harmonyos.md) |
 | 🪟 Windows 10 / 11 (64 بت) | [**OpenShield-Windows.exe**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows.exe) | [العربية](docs/ar/windows.md) · [English](docs/en/windows.md) · [中文](docs/zh/windows.md) |
 | 🐧 Linux (‏x86 بنظام 64 بت) | [**OpenShield-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz) | [العربية](docs/ar/linux.md) · [English](docs/en/linux.md) · [中文](docs/zh/linux.md) |
 
@@ -55,7 +56,7 @@
 
 - **أندرويد:** افتح المجلد `android/` في Android Studio ← *Build APK*، أو نفّذ `cd android && ./gradlew assembleRelease`.
 - **Windows / Linux:** الأمر `python3 desktop/openshield.py` يعمل مباشرة (بايثون 3.8+).
-- **إصدار جديد:** ادفع وسمًا مثل `v1.0.1` وسيبني GitHub كل التطبيقات وينشر الإصدار.
+- **إصدار جديد:** حدّث ملف `VERSION` ثم ادفع commit تحتوي رسالته على `[release]` (أو وسمًا مثل `v1.0.1`)، وسيبني GitHub كل التطبيقات وينشر الإصدار.
 
 ## الرخصة
 
