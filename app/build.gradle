@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.openshield.adblock'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.openshield.adblock'
+        minSdk 21          // Android 5.0 and newer
+        targetSdk 35       // Android 15
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        // Optional: sign with your own key by setting these environment variables
+        // (the GitHub Actions workflow reads them from repository secrets).
+        release {
+            def ks = System.getenv('OPENSHIELD_KEYSTORE')
+            if (ks != null && new File(ks).exists()) {
+                storeFile file(ks)
+                storePassword System.getenv('OPENSHIELD_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('OPENSHIELD_KEY_ALIAS')
+                keyPassword System.getenv('OPENSHIELD_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Without your own key, the release APK is signed with the debug key so it still installs.
+            signingConfig signingConfigs.release.storeFile != null ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+// No third-party libraries: only the Android framework is used.
