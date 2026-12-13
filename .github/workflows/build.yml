@@ -90,9 +90,11 @@ jobs:
             --collect-data certifi openshield.py
           ./dist/openshield version
           # smoke test on a sample hosts file
-          printf '127.0.0.1 localhost\n' > /tmp/hosts
-          sudo OPENSHIELD_HOSTS=/tmp/hosts OPENSHIELD_DATA=/tmp/osdata ./dist/openshield enable
-          sudo OPENSHIELD_HOSTS=/tmp/hosts OPENSHIELD_DATA=/tmp/osdata ./dist/openshield disable
+          printf '127.0.0.1 localhost\n' > "$PWD/test-hosts"
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" ./dist/openshield enable
+          grep -q "OpenShield START" test-hosts
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" ./dist/openshield disable
+          ! grep -q "OpenShield START" test-hosts
           PKG=OpenShield-Linux-x86_64
           mkdir -p "$PKG"
           cp dist/openshield openshield.py blocklist_builtin.txt icon256.png \
