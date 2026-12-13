@@ -1,0 +1,126 @@
+name: Build all apps
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android (phones, tablets, Android TV)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      # Optional: repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      - name: Decode signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "OPENSHIELD_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
+      - name: Build APK
+        working-directory: android
+        env:
+          OPENSHIELD_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          OPENSHIELD_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          OPENSHIELD_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/*.apk ../dist/OpenShield-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/OpenShield-Android.apk
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build OpenShield.exe
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements-build.txt
+          Copy-Item ..\android\app\src\main\assets\blocklist_builtin.txt . -Force
+          pyinstaller --onefile --name OpenShield --icon openshield.ico `
+            --add-data "blocklist_builtin.txt;." --add-data "icon256.png;." `
+            --collect-data certifi openshield.py
+          .\dist\OpenShield.exe version
+          New-Item -ItemType Directory -Force ..\dist | Out-Null
+          Copy-Item dist\OpenShield.exe ..\dist\OpenShield-Windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/OpenShield-Windows.exe
+
+  linux:
+    name: Linux
+    runs-on: ubuntu-22.04   # older base = works on more distributions
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build Linux package
+        working-directory: desktop
+        run: |
+          python -m pip install -r requirements-build.txt
+          cp ../android/app/src/main/assets/blocklist_builtin.txt .
+          pyinstaller --onefile --name openshield \
+            --add-data "blocklist_builtin.txt:." --add-data "icon256.png:." \
+            --collect-data certifi openshield.py
+          ./dist/openshield version
+          # smoke test on a sample hosts file
+          printf '127.0.0.1 localhost\n' > /tmp/hosts
+          sudo OPENSHIELD_HOSTS=/tmp/hosts OPENSHIELD_DATA=/tmp/osdata ./dist/openshield enable
+          sudo OPENSHIELD_HOSTS=/tmp/hosts OPENSHIELD_DATA=/tmp/osdata ./dist/openshield disable
+          PKG=OpenShield-Linux-x86_64
+          mkdir -p "$PKG"
+          cp dist/openshield openshield.py blocklist_builtin.txt icon256.png \
+             linux/install.sh linux/uninstall.sh linux/openshield.desktop "$PKG/"
+          cp ../LICENSE "$PKG/"
+          chmod +x "$PKG/openshield" "$PKG/install.sh" "$PKG/uninstall.sh"
+          mkdir -p ../dist
+          tar -czf "../dist/$PKG.tar.gz" "$PKG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/OpenShield-Linux-x86_64.tar.gz
+
+  release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: OpenShield ${{ github.ref_name }}
+          body_path: docs/RELEASE_NOTES.md
+          files: dist/*

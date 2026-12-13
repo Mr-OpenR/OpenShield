@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=OpenShield
+GenericName=Ad Blocker
+GenericName[ar]=مانع الإعلانات
+GenericName[zh_CN]=广告拦截器
+Comment=Block ads and trackers on this computer
+Comment[ar]=حظر الإعلانات وأدوات التتبع على هذا الكمبيوتر
+Comment[zh_CN]=拦截本电脑上的广告和跟踪器
+Exec=/usr/local/bin/openshield
+Icon=openshield
+Terminal=false
+Categories=Network;Security;Utility;
+Keywords=adblock;ads;privacy;hosts;

@@ -1,80 +1,69 @@
-# OpenShield — free ad blocker for Android (MIT)
+<p align="center"><img src="desktop/icon256.png" width="96" alt="OpenShield"></p>
 
-OpenShield blocks ads, trackers and known malware domains in **every app and browser** on your
-Android phone. No root, no account, no subscription, no data collection. MIT licensed.
+<h1 align="center">OpenShield</h1>
+
+<p align="center">
+<b>Free, open-source ad blocker for Android, Android TV, Windows and Linux.</b><br>
+No root · No account · No tracking · MIT License
+</p>
+
+<p align="center">
+<b>English</b> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">中文</a>
+</p>
+
+---
+
+OpenShield blocks ads, trackers and known malware sites **system-wide**: in every app, game and browser,
+not only in one browser. It uses the well-known [Steven Black hosts list](https://github.com/StevenBlack/hosts)
+(~88,000 domains) plus a built-in list, and lets you add your own allow / block rules.
+The app is available in **English, Arabic and Chinese**.
+
+## Download
+
+| Device | File | Guide |
+|---|---|---|
+| 📱 Android phone / tablet (5.0+) | [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android.md) · [العربية](docs/ar/android.md) · [中文](docs/zh/android.md) |
+| 📺 Android TV / Google TV / Fire TV | same [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) · [中文](docs/zh/android-tv.md) |
+| 🪟 Windows 10 / 11 (64-bit) | [**OpenShield-Windows.exe**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows.exe) | [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) · [中文](docs/zh/windows.md) |
+| 🐧 Linux (64-bit x86) | [**OpenShield-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz) | [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) · [中文](docs/zh/linux.md) |
+
+All files are on the [Releases page](https://github.com/Mr-OpenR/OpenShield/releases/latest), built automatically
+from this source code by GitHub Actions, with SHA-256 checksums.
 
 ## How it works
 
-OpenShield creates a small **local VPN on your phone** that carries only DNS lookups
-(the "phone book" requests apps make before connecting to a server).
+**Android & Android TV:** a local VPN that only carries DNS lookups, and only on your device. Lookups for ad domains get
+`0.0.0.0`; everything else goes to the DNS server you pick (Cloudflare, Quad9, Google, AdGuard or AliDNS).
+Normal internet traffic does not pass through the VPN, so speed and battery are not affected.
 
-* If an app asks for an ad or tracker domain (for example `ads.doubleclick.net`),
-  OpenShield answers `0.0.0.0`, so the ad never loads.
-* Every other lookup is forwarded to the public DNS server you choose
-  (Cloudflare, Quad9, Google or AdGuard).
-* Your normal internet traffic does **not** go through the VPN, so speed and battery are not affected.
-  Nothing is sent to any OpenShield server — there isn't one.
+**Windows & Linux:** OpenShield writes a clearly marked block of ad domains into the system `hosts` file. Nothing runs
+in the background. Your own hosts entries are kept, and turning it off removes exactly what it added.
+The control window opens in your browser as a private local page, and a full command-line interface is included.
 
-Blocklists:
+**Limits (true for every DNS/hosts blocker):** YouTube video ads and sponsored posts on social networks come from the
+same servers as the content and cannot be blocked this way. Banner, pop-up, in-app and in-game ads and trackers are blocked.
 
-* A built-in list of ~150 major ad networks, in-app ad SDKs and trackers (blocks subdomains too).
-* The **Steven Black unified hosts list** (~88,000 ad + malware domains, MIT licensed),
-  downloaded on first start and refreshable with **Update blocklist**.
-* Your own rules: **Always allow** / **Always block** any domain.
+## Privacy
 
-## Install
+There are no OpenShield servers. The apps only contact your chosen DNS server (Android) and
+`raw.githubusercontent.com` to download the blocklist. No analytics, no ads, no account.
 
-1. Download `OpenShield.apk` to your phone.
-2. Open it. Android will ask to allow installing from this source (Chrome / Files) — allow it.
-3. Open **OpenShield**, tap the big **OFF** button, and accept the VPN request.
-4. Recommended: tap **Keep it always on**, open the ⚙ next to OpenShield and switch on **Always-on VPN**.
-
-Works on Android 5.0 to Android 15+.
-
-## Important tips
-
-* **Private DNS:** if Settings → Network → *Private DNS* is set to a hostname, Android bypasses
-  every DNS filter. Set it to **Off** or **Automatic**. The app shows a warning when this happens.
-* **Only one VPN at a time:** Android allows one VPN app. Starting another VPN turns OpenShield off.
-* **Browsers with their own "Secure DNS / DNS over HTTPS"** (e.g. Firefox, Chrome with a custom
-  provider) skip system DNS. Turn that option off, or set it to "use current provider".
-* **Something broke?** Long-press the *Recently blocked* list and allow the domain.
-
-## Limits (true for every DNS ad blocker)
-
-DNS blocking cannot remove ads that come from the **same server as the content**, such as
-YouTube video ads in the YouTube app, or sponsored posts in Facebook/Instagram/TikTok feeds.
-Banner, pop-up and in-app game ads from ad networks are blocked very well.
-
-## Build it yourself
-
-No third-party libraries — only the Android framework.
-
-* **Android Studio:** File → Open → this folder → Build → Build APK(s).
-* **Command line:** `./gradlew assembleRelease` (needs JDK 17 and the Android SDK).
-  The APK appears in `app/build/outputs/apk/release/`.
-* **GitHub (no PC needed):** push this folder to a GitHub repository. The included workflow
-  `.github/workflows/build-apk.yml` builds the APK automatically; download it from the
-  **Actions** tab → latest run → *Artifacts*. Push a tag like `v1.0.0` to publish a Release.
-
-Without your own signing key, the release APK is signed with a debug key. That installs fine,
-but to install future updates over it, keep signing with the same key (add the
-`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` repository secrets).
-
-## Project layout
+## Repository layout
 
 ```
-app/src/main/java/com/openshield/adblock/
-  AdBlockVpnService.java   local DNS-only VPN, blocking + forwarding
-  Packets.java             IPv4 / UDP / DNS parsing and replies
-  Blocklist.java           list loading, download, matching
-  MainActivity.java        the screen
-  BootReceiver.java        restarts protection after reboot
-  Prefs.java, Upstream.java
-app/src/main/assets/blocklist_builtin.txt
+android/      Android + Android TV app (Java, no third-party libraries)
+desktop/      Windows + Linux app (one Python file, packaged with PyInstaller)
+docs/         Guides: en / ar / zh
+.github/      Automatic builds and releases
 ```
+
+## Build from source
+
+- **Android:** open `android/` in Android Studio → *Build APK*, or `cd android && ./gradlew assembleRelease` (JDK 17 + Android SDK).
+- **Windows / Linux:** `python3 desktop/openshield.py` runs directly (Python 3.8+). To build the single-file program:
+  `pip install pyinstaller certifi` then see `.github/workflows/build.yml`.
+- **Release:** push a tag like `v1.0.1` and GitHub builds all apps and publishes a release.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The downloadable hosts list is © Steven Black, also MIT licensed
-(https://github.com/StevenBlack/hosts).
+[MIT](LICENSE) © 2026 OpenShield contributors. The Steven Black hosts list is also MIT licensed.
