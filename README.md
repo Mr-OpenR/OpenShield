@@ -3,7 +3,7 @@
 <h1 align="center">OpenShield</h1>
 
 <p align="center">
-<b>Free, open-source ad blocker for Android, Android TV, HarmonyOS, Windows and Linux.</b><br>
+<b>Free, open-source ad blocker for Android, Android TV, HarmonyOS, iPhone/iPad, Mac, Windows and Linux.</b><br>
 No root · No account · No tracking · MIT License
 </p>
 
@@ -25,7 +25,9 @@ The app is available in **English, Arabic and Chinese**.
 | 📱 Android phone / tablet (5.0+) | [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android.md) · [العربية](docs/ar/android.md) · [中文](docs/zh/android.md) |
 | 📺 Android TV / Google TV / Fire TV | same [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) | [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) · [中文](docs/zh/android-tv.md) |
 | 🟥 Huawei / HarmonyOS 2–4 · HarmonyOS NEXT | same [**OpenShield-Android.apk**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk) (NEXT: no-install method) | [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) · [中文](docs/zh/harmonyos.md) |
+| 🍎 iPhone / iPad (iOS 14+) | [**OpenShield-iOS-Mac.mobileconfig**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-iOS-Mac.mobileconfig) (open in Safari) | [English](docs/en/ios.md) · [العربية](docs/ar/ios.md) · [中文](docs/zh/ios.md) |
 | 🪟 Windows 10 / 11 (64-bit) | [**OpenShield-Windows.exe**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows.exe) | [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) · [中文](docs/zh/windows.md) |
+| 💻 Mac (macOS 11+) | [**Apple Silicon**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-macOS-AppleSilicon.zip) · [**Intel**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-macOS-Intel.zip) | [English](docs/en/macos.md) · [العربية](docs/ar/macos.md) · [中文](docs/zh/macos.md) |
 | 🐧 Linux (64-bit x86) | [**OpenShield-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz) | [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) · [中文](docs/zh/linux.md) |
 
 All files are on the [Releases page](https://github.com/Mr-OpenR/OpenShield/releases/latest), built automatically
@@ -37,7 +39,10 @@ from this source code by GitHub Actions, with SHA-256 checksums.
 `0.0.0.0`; everything else goes to the DNS server you pick (Cloudflare, Quad9, Google, AdGuard or AliDNS).
 Normal internet traffic does not pass through the VPN, so speed and battery are not affected.
 
-**Windows & Linux:** OpenShield writes a clearly marked block of ad domains into the system `hosts` file. Nothing runs
+**iPhone & iPad:** Apple does not allow free ad-blocking apps outside the App Store, so OpenShield provides a
+ready-to-install Apple DNS profile: encrypted DNS-over-HTTPS to AdGuard DNS, which blocks ad and tracker domains in every app.
+
+**Windows, Mac & Linux:** OpenShield writes a clearly marked block of ad domains into the system `hosts` file. Nothing runs
 in the background. Your own hosts entries are kept, and turning it off removes exactly what it added.
 The control window opens in your browser as a private local page, and a full command-line interface is included.
 
@@ -53,7 +58,8 @@ There are no OpenShield servers. The apps only contact your chosen DNS server (A
 
 ```
 android/      Android + Android TV app (Java, no third-party libraries)
-desktop/      Windows + Linux app (one Python file, packaged with PyInstaller)
+apple/        iPhone / iPad / Mac DNS profile
+desktop/      Windows + macOS + Linux app (one Python file, packaged with PyInstaller)
 docs/         Guides: en / ar / zh
 .github/      Automatic builds and releases
 ```

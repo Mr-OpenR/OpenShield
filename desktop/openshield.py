@@ -716,6 +716,7 @@ def start_window():
             sys.exit("Please run:  sudo " + " ".join(self_command()))
 
     if wait_for_port(port, 120):
+        print("Window: " + url)
         open_browser(url)
         print("The OpenShield window is open in your browser. You can close this console.")
         if IS_WIN:
