@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# OpenShield Desktop - free ad blocker for Windows and Linux.
+# OpenShield Desktop - free ad blocker for Windows, macOS and Linux.
 # MIT License - Copyright (c) 2026 OpenShield contributors
 #
 # How it works: OpenShield adds known ad / tracker / malware domains to the
@@ -34,8 +34,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 APP = "OpenShield"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 IS_WIN = os.name == "nt"
+IS_MAC = sys.platform == "darwin"
 LIST_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
 MARK_START = "# >>> OpenShield START - managed automatically, do not edit inside this block >>>"
 MARK_END = "# <<< OpenShield END <<<"
@@ -62,6 +63,8 @@ def data_dir():
         return os.environ["OPENSHIELD_DATA"]
     if IS_WIN:
         return os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), APP)
+    if IS_MAC:
+        return "/Library/Application Support/OpenShield"
     return "/var/lib/openshield"
 
 
@@ -98,6 +101,8 @@ def need_admin():
     if not is_admin():
         if IS_WIN:
             sys.exit("Please run this command in a terminal opened with 'Run as administrator'.")
+        if IS_MAC and getattr(sys, "frozen", False):
+            sys.exit("Please run this command with sudo, for example:\n  sudo " + sys.executable + " " + " ".join(sys.argv[1:]))
         sys.exit("Please run this command with sudo, for example:  sudo openshield " + " ".join(sys.argv[1:]))
 
 
@@ -269,8 +274,12 @@ def build_block(domains):
 
 
 def flush_dns():
-    cmds = ([["ipconfig", "/flushdns"]] if IS_WIN else
-            [["resolvectl", "flush-caches"], ["systemd-resolve", "--flush-caches"], ["nscd", "-i", "hosts"]])
+    if IS_WIN:
+        cmds = [["ipconfig", "/flushdns"]]
+    elif IS_MAC:
+        cmds = [["dscacheutil", "-flushcache"], ["killall", "-HUP", "mDNSResponder"]]
+    else:
+        cmds = [["resolvectl", "flush-caches"], ["systemd-resolve", "--flush-caches"], ["nscd", "-i", "hosts"]]
     for c in cmds:
         if shutil.which(c[0]):
             try:
@@ -347,6 +356,7 @@ UNIT_SERVICE = "/etc/systemd/system/openshield-update.service"
 UNIT_TIMER = "/etc/systemd/system/openshield-update.timer"
 CRON_FILE = "/etc/cron.daily/openshield"
 WIN_TASK = "OpenShield Daily Update"
+MAC_DAEMON = "/Library/LaunchDaemons/com.openshield.update.plist"
 
 
 def install_stable_copy():
@@ -365,6 +375,30 @@ def install_stable_copy():
         if b:
             shutil.copyfile(b, os.path.join(dst_dir, "blocklist_builtin.txt"))
         return [sys.executable, dst]
+    if IS_MAC:
+        base = data_dir()
+        os.makedirs(base, exist_ok=True)
+        if getattr(sys, "frozen", False):
+            exe = os.path.abspath(sys.executable)
+            app = exe.split(".app/Contents/")[0] + ".app" if ".app/Contents/" in exe else None
+            if app:
+                dst_app = os.path.join(base, "OpenShield.app")
+                if os.path.abspath(app) != dst_app:
+                    if os.path.exists(dst_app):
+                        shutil.rmtree(dst_app)
+                    shutil.copytree(app, dst_app, symlinks=True)
+                return [os.path.join(dst_app, "Contents", "MacOS", os.path.basename(exe))]
+            dst = os.path.join(base, "openshield")
+            if exe != dst:
+                shutil.copyfile(exe, dst)
+                os.chmod(dst, 0o755)
+            return [dst]
+        dst = os.path.join(base, "openshield.py")
+        shutil.copyfile(os.path.abspath(__file__), dst)
+        b = resource("blocklist_builtin.txt")
+        if b:
+            shutil.copyfile(b, os.path.join(base, "blocklist_builtin.txt"))
+        return ["/usr/bin/env", "python3", dst]
     if getattr(sys, "frozen", False):
         dst = "/usr/local/bin/openshield"
         if os.path.abspath(sys.executable) != dst:
@@ -398,6 +432,21 @@ def set_auto_update(on):
                 subprocess.run(["schtasks", "/Delete", "/F", "/TN", WIN_TASK],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        elif IS_MAC:
+            import plistlib
+            subprocess.run(["launchctl", "bootout", "system/com.openshield.update"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if on:
+                with open(MAC_DAEMON, "wb") as f:
+                    plistlib.dump({"Label": "com.openshield.update",
+                                   "ProgramArguments": install_stable_copy() + ["update"],
+                                   "StartCalendarInterval": {"Hour": 13, "Minute": 17},
+                                   "RunAtLoad": False}, f)
+                os.chmod(MAC_DAEMON, 0o644)
+                subprocess.run(["launchctl", "bootstrap", "system", MAC_DAEMON], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            elif os.path.exists(MAC_DAEMON):
+                os.remove(MAC_DAEMON)
         else:
             if on:
                 cmd = " ".join(install_stable_copy() + ["update"])
@@ -444,7 +493,7 @@ def state():
         enabled, count, error = False, 0, str(e)
     return {
         "version": VERSION,
-        "os": "Windows" if IS_WIN else "Linux",
+        "os": "Windows" if IS_WIN else ("macOS" if IS_MAC else "Linux"),
         "enabled": enabled,
         "rules": count,
         "last_update": cfg.get("last_update", 0),
@@ -588,6 +637,11 @@ def open_browser(url):
     if not IS_WIN and os.geteuid() == 0:
         print("Open this address in your browser if it does not open by itself:\n  " + url)
         user = os.environ.get("SUDO_USER")
+        if IS_MAC:
+            if user:
+                subprocess.Popen(["sudo", "-u", user, "open", url],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return
         if user and shutil.which("xdg-open"):
             try:
                 import pwd
@@ -608,6 +662,14 @@ def open_browser(url):
         print("Open this address in your browser:\n  " + url)
 
 
+def mac_alert(msg):
+    try:
+        subprocess.run(["osascript", "-e", 'display alert "OpenShield" message "%s"' % msg.replace('"', "'")],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+    except Exception:
+        pass
+
+
 def start_window():
     port, token = free_port(), secrets.token_urlsafe(24)
     url = "http://127.0.0.1:%d/?t=%s" % (port, token)
@@ -624,7 +686,16 @@ def start_window():
         return
 
     cmd = self_command() + server_args
-    if IS_WIN:
+    if IS_MAC:
+        import shlex
+        shell = " ".join(shlex.quote(c) for c in cmd) + " >/dev/null 2>&1 &"
+        script = ('do shell script "%s" with administrator privileges with prompt '
+                  '"OpenShield needs your password to change the hosts file."'
+                  % shell.replace("\\", "\\\\").replace('"', '\\"'))
+        if subprocess.run(["osascript", "-e", script]).returncode != 0:
+            mac_alert("OpenShield was not allowed to change the hosts file.")
+            return
+    elif IS_WIN:
         import ctypes
         print("Windows will ask for permission to change the hosts file - choose Yes.")
         rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", cmd[0], subprocess.list2cmdline(cmd[1:]), None, 0)
@@ -651,6 +722,8 @@ def start_window():
             time.sleep(4)
     else:
         print("OpenShield did not start (permission denied or blocked).")
+        if IS_MAC:
+            mac_alert("OpenShield did not start. Please try again.")
         if IS_WIN:
             input("Press Enter to close.")
 
@@ -666,7 +739,8 @@ def main():
     ap.add_argument("--server", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--port", type=int, help=argparse.SUPPRESS)
     ap.add_argument("--token", help=argparse.SUPPRESS)
-    a = ap.parse_args()
+    # macOS may pass a "-psn_..." argument when an app bundle is opened from Finder.
+    a = ap.parse_args([x for x in sys.argv[1:] if not x.startswith("-psn_")])
 
     if a.server:
         if not is_admin() or not a.port or not a.token:

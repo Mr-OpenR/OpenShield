@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>94.140.14.14</string>
+					<string>94.140.15.15</string>
+					<string>2a10:50c0::ad1:ff</string>
+					<string>2a10:50c0::ad2:ff</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://dns.adguard-dns.com/dns-query</string>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>Encrypted DNS (DNS-over-HTTPS) that blocks ads and trackers in all apps and browsers.</string>
+			<key>PayloadDisplayName</key>
+			<string>OpenShield DNS (AdGuard ad blocking)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.openshield.dns.adguard.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>6F0E4C2A-3B7D-4E8A-9C1F-0A5B7D2E9F31</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>ProhibitDisablement</key>
+			<false/>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>OpenShield: free ad blocker for iPhone, iPad and Mac. Blocks ads and trackers system-wide using AdGuard DNS over HTTPS. Remove it any time in Settings &gt; General &gt; VPN &amp; Device Management. MIT License - github.com/Mr-OpenR/OpenShield</string>
+	<key>PayloadDisplayName</key>
+	<string>OpenShield Ad Blocker</string>
+	<key>PayloadIdentifier</key>
+	<string>com.openshield.dns.adguard</string>
+	<key>PayloadOrganization</key>
+	<string>OpenShield (open source)</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>A3C9E1B4-58D2-4F6A-8B7E-2D1C0F9A6E45</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

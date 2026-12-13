@@ -108,12 +108,54 @@ jobs:
           name: linux
           path: dist/OpenShield-Linux-x86_64.tar.gz
 
+  macos:
+    name: macOS (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: AppleSilicon
+          - runner: macos-15-intel
+            arch: Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build OpenShield.app
+        working-directory: desktop
+        run: |
+          python -m pip install -r requirements-build.txt pillow
+          cp ../android/app/src/main/assets/blocklist_builtin.txt .
+          pyinstaller --windowed --name OpenShield --icon icon256.png \
+            --osx-bundle-identifier com.openshield.desktop \
+            --add-data "blocklist_builtin.txt:." --add-data "icon256.png:." \
+            --collect-data certifi openshield.py
+          BIN=dist/OpenShield.app/Contents/MacOS/OpenShield
+          "$BIN" version
+          # smoke test on a sample hosts file + daily update (launchd)
+          printf '127.0.0.1 localhost\n' > "$PWD/test-hosts"
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" enable
+          grep -q "OpenShield START" test-hosts
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" autoupdate on
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" autoupdate off
+          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" disable
+          ! grep -q "OpenShield START" test-hosts
+          mkdir -p ../dist
+          ditto -c -k --keepParent dist/OpenShield.app "../dist/OpenShield-macOS-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: dist/OpenShield-macOS-${{ matrix.arch }}.zip
+
   release:
     name: Publish GitHub release
     # Runs for a pushed tag v*, or for a commit on main whose message contains [release]
     # (the tag is then created from the VERSION file).
     if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
-    needs: [android, windows, linux]
+    needs: [android, windows, linux, macos]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -121,6 +163,8 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Add iPhone / iPad / Mac profile
+        run: cp apple/OpenShield-iOS-Mac.mobileconfig dist/
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release tag
