@@ -58,6 +58,10 @@ Stillgate 没有任何服务器。应用只会连接你选择的 DNS 服务器�
 - **Windows / Linux：** `python3 desktop/stillgate.py` 可直接运行（Python 3.8+）。
 - **发布新版本：** 修改 `VERSION` 文件，然后推送提交信息中包含 `[release]` 的提交（或推送类似 `v1.0.1` 的标签），GitHub 会自动构建并发布。
 
+## 测试与致谢
+
+每个版本都会用 **AdBlockTest** 测试，它由 TurtleCute 制作（[Turtlecute33/adblocktest](https://github.com/Turtlecute33/adblocktest)），是 d3ward toolz 的分支。感谢 TurtleCute、d3ward、Blokada 和 OISD 列表。结果和截图见 [docs/AdBlockTest.md](docs/AdBlockTest.md)。
+
 ## 许可证
 
 [MIT](LICENSE) © 2026 Stillgate 贡献者。拦截列表由 MIT 许可证来源编译，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

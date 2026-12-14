@@ -214,12 +214,47 @@ jobs:
           name: macos-${{ matrix.arch }}
           path: dist/Stillgate-macOS-${{ matrix.arch }}.zip
 
+  adblocktest:
+    name: AdBlockTest (without and with Stillgate)
+    # Credit: AdBlockTest by TurtleCute (Turtlecute33/adblocktest). The live page is visited; its code is not copied.
+    runs-on: ubuntu-22.04
+    continue-on-error: true      # a test site outage must not block a release
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install headless Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run AdBlockTest without protection
+        run: python tests/adblocktest/run.py --label "without Stillgate" --out results/without
+      - name: Turn on Stillgate (system hosts file)
+        working-directory: desktop
+        run: |
+          cp ../android/app/src/main/assets/blocklist_builtin.txt .
+          sudo mkdir -p /var/lib/stillgate
+          sudo cp ../lists/stillgate-hosts.txt /var/lib/stillgate/downloaded_hosts.txt
+          sudo python3 stillgate.py enable
+          grep -q "Stillgate START" /etc/hosts
+      - name: Run AdBlockTest with Stillgate on
+        run: python tests/adblocktest/run.py --label "with Stillgate" --out results/with
+      - name: Turn Stillgate off again
+        working-directory: desktop
+        run: sudo python3 stillgate.py disable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adblocktest
+          path: results
+          if-no-files-found: warn
+
   release:
     name: Publish GitHub release
     # Runs for a pushed tag v*, or for a commit on main whose message contains [release]
     # (the tag is then created from the VERSION file).
     if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
-    needs: [android, windows, linux, macos]
+    needs: [android, windows, linux, macos, adblocktest]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -229,6 +264,18 @@ jobs:
           merge-multiple: true
       - name: Add iPhone / iPad / Mac profile
         run: cp apple/Stillgate-iOS-Mac.mobileconfig dist/
+      - name: AdBlockTest results (screenshots and text)
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: adblocktest
+          path: adblocktest
+      - name: Name the AdBlockTest files
+        run: |
+          [ -f adblocktest/without/screenshot.png ] && cp adblocktest/without/screenshot.png dist/AdBlockTest-without-Stillgate.png || true
+          [ -f adblocktest/with/screenshot.png ] && cp adblocktest/with/screenshot.png dist/AdBlockTest-with-Stillgate.png || true
+          cat adblocktest/without/results.md adblocktest/with/results.md > dist/AdBlockTest-results.md 2>/dev/null || true
+          ls dist
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release tag

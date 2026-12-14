@@ -1,5 +1,7 @@
 ## Stillgate 2.0.0 (renamed from OpenShield)
 
+**Tests:** every release is checked with AdBlockTest by TurtleCute (thank you; see [docs/AdBlockTest.md](docs/AdBlockTest.md)). · **الاختبارات:** تُختبر كل نسخة بـ AdBlockTest من TurtleCute (شكرًا). · **测试：** 每个版本都用 AdBlockTest（TurtleCute 制作，感谢）测试。
+
 **English:** The app is now called **Stillgate**, with a new logo. The blocklist is now compiled only from MIT-licensed sources, so the project no longer redistributes lists under non-commercial or share-alike terms. About 25,000 domains; earlier versions had about 88,000. Your rules and settings move over automatically on first start. The old OpenShield app stays on your computer until you uninstall it. See `THIRD_PARTY_NOTICES.md`.
 
 **العربية:** تغيّر اسم التطبيق إلى **Stillgate** مع شعار جديد. أصبحت قائمة الحظر مجمّعة من مصادر مرخصة برخصة MIT فقط، لذلك لم يعد المشروع يعيد توزيع قوائم بشروط غير تجارية أو المشاركة بالمثل. نحو 25,000 نطاق بدلًا من نحو 88,000. تنتقل قواعدك وإعداداتك تلقائيًا عند أول تشغيل. انظر `THIRD_PARTY_NOTICES.md`.

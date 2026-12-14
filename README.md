@@ -72,6 +72,10 @@ docs/         Guides: en / ar / zh
 - **Release:** update `VERSION`, then push a commit whose message contains `[release]` (or push a tag like `v1.0.1`).
   GitHub builds all apps and publishes the release.
 
+## Tests and thanks
+
+Every release is checked with **AdBlockTest**, made by TurtleCute ([Turtlecute33/adblocktest](https://github.com/Turtlecute33/adblocktest)), a fork of d3ward's toolz. Thank you to TurtleCute, to d3ward, to Blokada and to the OISD List. Results and screenshots: [docs/AdBlockTest.md](docs/AdBlockTest.md).
+
 ## License
 
 [MIT](LICENSE) © 2026 Stillgate contributors. The blocklist in `lists/` is compiled only from MIT-licensed sources; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

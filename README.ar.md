@@ -63,6 +63,10 @@
 - **Windows / Linux:** الأمر `python3 desktop/stillgate.py` يعمل مباشرة (بايثون 3.8+).
 - **إصدار جديد:** حدّث ملف `VERSION` ثم ادفع commit تحتوي رسالته على `[release]` (أو وسمًا مثل `v1.0.1`)، وسيبني GitHub كل التطبيقات وينشر الإصدار.
 
+## الاختبارات والشكر
+
+تُختبر كل نسخة بأداة **AdBlockTest** من إعداد TurtleCute ([Turtlecute33/adblocktest](https://github.com/Turtlecute33/adblocktest))، وهي فرع من d3ward toolz. شكرًا لـ TurtleCute وd3ward وBlokada وقائمة OISD. النتائج والصور في [docs/AdBlockTest.md](docs/AdBlockTest.md).
+
 ## الرخصة
 
 [MIT](LICENSE) © 2026 مساهمو Stillgate. قائمة الحظر مجمّعة من مصادر مرخصة برخصة MIT، انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
