@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenShield</string>
+    <string name="app_name">Stillgate</string>
     <string name="tagline">Free, open-source ad blocker for your whole phone</string>
     <string name="power_desc">Turn ad blocking on or off</string>
     <string name="on">ON</string>
@@ -17,7 +17,7 @@
     <string name="section_dns">DNS server for allowed sites</string>
     <string name="section_list">Blocklist</string>
     <string name="list_never">Using the built-in list only. Download the full list for best results.</string>
-    <string name="list_updated">Full list (Steven Black hosts) updated %1$s</string>
+    <string name="list_updated">Full list (Stillgate) updated %1$s</string>
     <string name="list_downloading">Downloading the full blocklist…</string>
     <string name="list_done">✓ Blocklist updated: %1$s domains</string>
     <string name="list_failed">Could not update the blocklist: %1$s</string>
@@ -43,14 +43,14 @@
     <string name="allow_recent_title">Allow which domain?</string>
 
     <string name="always_on">Keep it always on (Android VPN settings)</string>
-    <string name="always_on_hint">Tap the ⚙ next to OpenShield and turn on \"Always-on VPN\"</string>
+    <string name="always_on_hint">Tap the ⚙ next to Stillgate and turn on \"Always-on VPN\"</string>
 
     <string name="warn_private_dns">⚠ Private DNS is set to \"%1$s\". It bypasses ad blocking. Go to Settings → Network → Private DNS and choose Off or Automatic.</string>
-    <string name="vpn_denied">OpenShield needs the VPN permission to block ads. Nothing leaves your phone.</string>
+    <string name="vpn_denied">Stillgate needs the VPN permission to block ads. Nothing leaves your phone.</string>
     <string name="vpn_unavailable">VPN is not available on this device</string>
 
     <string name="channel_name">Protection status</string>
-    <string name="notif_title">OpenShield is blocking ads</string>
+    <string name="notif_title">Stillgate is blocking ads</string>
     <string name="notif_text">Tap to open · DNS filtering is active</string>
     <string name="stop">Stop</string>
 
@@ -62,5 +62,5 @@
         <item>AliDNS – mainland China  (223.5.5.5)</item>
     </string-array>
 
-    <string name="footer">OpenShield 1.0 · MIT License · No accounts, no tracking, no data collected</string>
+    <string name="footer">Stillgate 2.0 · MIT License · No accounts, no tracking, no data collected</string>
 </resources>

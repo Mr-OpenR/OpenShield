@@ -4,9 +4,9 @@
     android:viewportWidth="24" android:viewportHeight="24">
     <path android:fillColor="#FF0B1220" android:pathData="M12,0.5 A11.5,11.5 0 1,1 11.99,0.5 Z" />
     <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="12" android:pivotY="12">
-        <path android:fillColor="#FF22C55E"
-            android:pathData="M12,2 L4,5 L4,11 C4,16 7.4,20.4 12,22 C16.6,20.4 20,16 20,11 L20,5 Z" />
-        <path android:fillColor="#FF0B1220"
-            android:pathData="M10.6,15.8 L7.2,12.4 L8.6,11 L10.6,13 L15.4,8.2 L16.8,9.6 Z" />
+        <path android:strokeColor="#FF22C55E" android:strokeWidth="2.4" android:strokeLineCap="butt"
+            android:pathData="M5,11 A7,7 0 0 1 19,11 M5,11 L5,19 M19,11 L19,19 M3,20 L21,20" />
+        <path android:strokeColor="#FF22C55E" android:strokeWidth="1.2" android:strokeLineCap="butt"
+            android:pathData="M9,11 L9,19 M12,11 L12,19 M15,11 L15,19" />
     </group>
 </vector>

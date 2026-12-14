@@ -1,4 +1,4 @@
-# OpenShield for Android phones and tablets
+# Stillgate for Android phones and tablets
 
 **[English](android.md) · [العربية](../ar/android.md) · [中文](../zh/android.md)**
 
@@ -11,10 +11,10 @@ No root, no account, free forever (MIT License). Works on Android 5.0 and newer.
 
 On your phone, open this link in Chrome (or any browser):
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk**
+**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
 
 Or go to the [Releases page](https://github.com/Mr-OpenR/OpenShield/releases/latest) and tap
-`OpenShield-Android.apk`. If the browser warns *"This type of file can harm your device"*, tap **Download anyway**.
+`Stillgate-Android.apk`. If the browser warns *"This type of file can harm your device"*, tap **Download anyway**.
 The app is open source; the warning appears for every app that is not from the Play Store.
 
 ## 2. Install
@@ -32,24 +32,24 @@ The app is open source; the warning appears for every app that is not from the P
 ## 3. Turn it on
 
 1. Tap the big **OFF** button.
-2. Android shows *"Connection request — OpenShield wants to set up a VPN connection"*. Tap **OK**.
-   This VPN runs **only on your phone**. No data is sent to OpenShield or anyone else.
+2. Android shows *"Connection request — Stillgate wants to set up a VPN connection"*. Tap **OK**.
+   This VPN runs **only on your phone**. No data is sent to Stillgate or anyone else.
 3. Android 13+: allow **notifications** so you can see that protection is running.
 4. The button turns green: **ON**. A key icon 🔑 appears in the status bar.
 
-On first start the app downloads the full blocklist (~88,000 domains). This needs internet for a few seconds.
+On first start the app downloads the full blocklist (~25,000 domains). This needs internet for a few seconds.
 
 ## 4. Keep it always on (recommended)
 
-1. In OpenShield tap **Keep it always on (Android VPN settings)**.
-2. Tap the ⚙ next to **OpenShield**.
+1. In Stillgate tap **Keep it always on (Android VPN settings)**.
+2. Tap the ⚙ next to **Stillgate**.
 3. Switch on **Always-on VPN**. Leave *Block connections without VPN* **off**.
 
-OpenShield also turns itself back on after a restart if it was on before.
+Stillgate also turns itself back on after a restart if it was on before.
 
 **Battery optimisation (Samsung, Xiaomi, Huawei, Oppo, Vivo, OnePlus):** these phones may close background apps.
-Go to **Settings → Apps → OpenShield → Battery** and choose **Unrestricted** / **No restrictions**.
-On Xiaomi also enable **Autostart** for OpenShield.
+Go to **Settings → Apps → Stillgate → Battery** and choose **Unrestricted** / **No restrictions**.
+On Xiaomi also enable **Autostart** for Stillgate.
 
 ## 5. Daily use
 
@@ -76,13 +76,13 @@ On Xiaomi also enable **Autostart** for OpenShield.
 - Tap **Update blocklist**.
 
 **An app or website stopped working**
-Open OpenShield, tap the **Recently blocked** list and choose the domain to allow. Or type the domain
+Open Stillgate, tap the **Recently blocked** list and choose the domain to allow. Or type the domain
 and tap **Always allow**.
 
 **"VPN is not available" / another VPN app**
-Android allows only one VPN at a time. Turning on another VPN app turns OpenShield off.
+Android allows only one VPN at a time. Turning on another VPN app turns Stillgate off.
 
-**OpenShield turns off by itself**
+**Stillgate turns off by itself**
 Set battery to **Unrestricted** (section 4) and turn on **Always-on VPN**.
 
 ## 7. What cannot be blocked
@@ -96,10 +96,10 @@ This is true for every DNS or VPN ad blocker.
 
 - **Update:** download the newest APK from the Releases page and install it over the old one.
   If Android says *"App not installed"* (the signature changed), uninstall the old version first.
-- **Remove:** long-press the OpenShield icon → **Uninstall**. Nothing is left behind.
+- **Remove:** long-press the Stillgate icon → **Uninstall**. Nothing is left behind.
 
 ## 9. Privacy
 
-OpenShield has no servers, no account, no analytics and no ads. It only connects to:
+Stillgate has no servers, no account, no analytics and no ads. It only connects to:
 the DNS server you choose (for normal lookups) and `raw.githubusercontent.com` (to download the blocklist).
 The full source code is in this repository.

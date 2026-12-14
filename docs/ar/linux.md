@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# OpenShield لنظام Linux
+# Stillgate لنظام Linux
 
 **[English](../en/linux.md) · [العربية](linux.md) · [中文](../zh/linux.md)**
 
@@ -8,8 +8,8 @@
 يعمل على Ubuntu و Debian و Linux Mint و Pop!_OS و Fedora و openSUSE و Arch و Manjaro و elementary OS
 و Zorin وغيرها (معالجات x86 بنظام 64 بت). مجاني برخصة MIT.
 
-**طريقة العمل:** يضيف OpenShield نحو 88,000 نطاق للإعلانات والبرمجيات الضارة إلى `/etc/hosts` ويوجّهها إلى `0.0.0.0`.
-لا يعمل شيء في الخلفية. تبقى إدخالاتك الخاصة في `/etc/hosts` كما هي، وإيقاف OpenShield يزيل بالضبط ما أضافه.
+**طريقة العمل:** يضيف Stillgate نحو 25,000 نطاق للإعلانات والبرمجيات الضارة إلى `/etc/hosts` ويوجّهها إلى `0.0.0.0`.
+لا يعمل شيء في الخلفية. تبقى إدخالاتك الخاصة في `/etc/hosts` كما هي، وإيقاف Stillgate يزيل بالضبط ما أضافه.
 
 ---
 
@@ -21,9 +21,9 @@
 
 ```bash
 cd ~/Downloads
-wget https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Linux-x86_64.tar.gz
-tar -xzf OpenShield-Linux-x86_64.tar.gz
-cd OpenShield-Linux-x86_64
+wget https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
+tar -xzf Stillgate-Linux-x86_64.tar.gz
+cd Stillgate-Linux-x86_64
 sudo ./install.sh
 ```
 
@@ -33,18 +33,18 @@ sudo ./install.sh
 [صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest) بالمتصفح).
 
 يقوم المثبّت بوضع:
-- البرنامج في `/usr/local/bin/openshield`
-- **OpenShield** في قائمة التطبيقات (مع أيقونة)
+- البرنامج في `/usr/local/bin/stillgate`
+- **Stillgate** في قائمة التطبيقات (مع أيقونة)
 
 إذا لم يستطع البرنامج المرفق العمل على نظام قديم جدًا، يستخدم المثبّت تلقائيًا نسخة بايثون
 (تحتاج `python3` الموجود في كل التوزيعات تقريبًا).
 
 ## 2. التشغيل — من النافذة
 
-1. افتح **OpenShield** من قائمة التطبيقات (أو نفّذ `openshield` في الطرفية).
+1. افتح **Stillgate** من قائمة التطبيقات (أو نفّذ `stillgate` في الطرفية).
 2. تظهر نافذة كلمة المرور (*«المصادقة مطلوبة لتشغيل … كمستخدم خارق»*). اكتب **كلمة مرورك**.
    هذا ضروري لأن `/etc/hosts` ملف تابع للنظام.
-3. تُفتح نافذة OpenShield **في متصفح الإنترنت** (صفحة خاصة على جهازك، `http://127.0.0.1:…`).
+3. تُفتح نافذة Stillgate **في متصفح الإنترنت** (صفحة خاصة على جهازك، `http://127.0.0.1:…`).
 4. انقر الزر الكبير **إيقاف** ← يتحول إلى الأخضر **تشغيل**.
 5. **أعد تشغيل المتصفح.**
 
@@ -55,21 +55,21 @@ sudo ./install.sh
 <div dir="ltr">
 
 ```bash
-sudo openshield enable        # تشغيل الحماية (ينزّل القائمة الكاملة أول مرة)
-sudo openshield disable       # إيقاف الحماية
-sudo openshield update        # تنزيل أحدث قائمة
-openshield status             # عرض الحالة (بدون sudo)
-sudo openshield allow example.com       # عدم حظر هذا النطاق أبدًا (ونطاقاته الفرعية)
-sudo openshield block ads.example.com   # حظر هذا النطاق دائمًا
-sudo openshield unallow example.com
-sudo openshield unblock ads.example.com
-sudo openshield autoupdate on # تحديث القائمة تلقائيًا كل يوم
+sudo stillgate enable        # تشغيل الحماية (ينزّل القائمة الكاملة أول مرة)
+sudo stillgate disable       # إيقاف الحماية
+sudo stillgate update        # تنزيل أحدث قائمة
+stillgate status             # عرض الحالة (بدون sudo)
+sudo stillgate allow example.com       # عدم حظر هذا النطاق أبدًا (ونطاقاته الفرعية)
+sudo stillgate block ads.example.com   # حظر هذا النطاق دائمًا
+sudo stillgate unallow example.com
+sudo stillgate unblock ads.example.com
+sudo stillgate autoupdate on # تحديث القائمة تلقائيًا كل يوم
 ```
 
 </div>
 
-**التحديث اليومي التلقائي** يستخدم مؤقّت systemd (`openshield-update.timer`) أو في الأنظمة التي بلا systemd
-الملف `/etc/cron.daily/openshield`. تحقق منه بالأمر `systemctl list-timers openshield-update.timer`.
+**التحديث اليومي التلقائي** يستخدم مؤقّت systemd (`stillgate-update.timer`) أو في الأنظمة التي بلا systemd
+الملف `/etc/cron.daily/stillgate`. تحقق منه بالأمر `systemctl list-timers stillgate-update.timer`.
 
 ## 4. بدون تثبيت (نسخة محمولة)
 
@@ -78,10 +78,10 @@ sudo openshield autoupdate on # تحديث القائمة تلقائيًا كل 
 <div dir="ltr">
 
 ```bash
-./openshield                      # النافذة
-sudo ./openshield enable          # الطرفية
+./stillgate                      # النافذة
+sudo ./stillgate enable          # الطرفية
 # أو نسخة بايثون على أي معمارية (ARM و Raspberry Pi وغيرها):
-sudo python3 openshield.py enable
+sudo python3 stillgate.py enable
 ```
 
 </div>
@@ -90,7 +90,7 @@ sudo python3 openshield.py enable
 
 **لا تظهر نافذة كلمة المرور**
 سطح المكتب لديك لا يحتوي على وكيل *polkit* (شائع في مديري النوافذ البسيطة). شغّله من الطرفية بدلًا من ذلك:
-سيطلب `openshield` كلمة المرور عبر `sudo`، أو نفّذ `sudo openshield enable`.
+سيطلب `stillgate` كلمة المرور عبر `sudo`، أو نفّذ `sudo stillgate enable`.
 
 **المتصفح لا يُفتح**
 تعرض الطرفية عنوانًا مثل `http://127.0.0.1:41234/?t=…` — انسخه إلى المتصفح.
@@ -101,30 +101,30 @@ sudo python3 openshield.py enable
   Chrome/Chromium: *الإعدادات ← الخصوصية والأمان ← استخدام DNS آمن* ← **إيقاف**.
 - البرامج داخل **Flatpak/Snap** تستخدم ملف `/etc/hosts` الخاص بالنظام — لا حاجة لأي إجراء.
 - إذا كنت تستخدم برنامج DNS خاصًا (Pi-hole أو dnsmasq أو unbound) لا يقرأ `/etc/hosts`،
-  فلن يؤثر عليه OpenShield.
+  فلن يؤثر عليه Stillgate.
 - إعلانات فيديو يوتيوب والمنشورات المموّلة في مواقع التواصل لا يمكن لأي مانع يعتمد على hosts/DNS حظرها.
 
 **توقف موقع عن العمل**
-`sudo openshield allow example.com` (أو استخدم *السماح دائمًا* في النافذة).
+`sudo stillgate allow example.com` (أو استخدم *السماح دائمًا* في النافذة).
 
 **التحقق مما تم تغييره**
-الأمر `grep -c "^0.0.0.0" /etc/hosts` يعرض عدد الأسطر التي أضافها OpenShield. ملفك الأصلي محفوظ في
-`/var/lib/openshield/hosts.original.backup`.
+الأمر `grep -c "^0.0.0.0" /etc/hosts` يعرض عدد الأسطر التي أضافها Stillgate. ملفك الأصلي محفوظ في
+`/var/lib/stillgate/hosts.original.backup`.
 
 **Raspberry Pi وأجهزة ARM**
-البرنامج الجاهز مخصص لمعالجات Intel/AMD بنظام 64 بت. على ARM استخدم نسخة بايثون: `sudo python3 openshield.py enable`.
+البرنامج الجاهز مخصص لمعالجات Intel/AMD بنظام 64 بت. على ARM استخدم نسخة بايثون: `sudo python3 stillgate.py enable`.
 
 ## 6. الإزالة الكاملة
 
 <div dir="ltr">
 
 ```bash
-cd ~/Downloads/OpenShield-Linux-x86_64
+cd ~/Downloads/Stillgate-Linux-x86_64
 sudo ./uninstall.sh
 ```
 
 </div>
 
-يزيل هذا كتلة OpenShield من `/etc/hosts` والتحديث اليومي وعنصر القائمة وكل ملفات البرنامج.
+يزيل هذا كتلة Stillgate من `/etc/hosts` والتحديث اليومي وعنصر القائمة وكل ملفات البرنامج.
 
 </div>

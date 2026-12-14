@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-# OpenShield Desktop - free ad blocker for Windows, macOS and Linux.
-# MIT License - Copyright (c) 2026 OpenShield contributors
+# Stillgate Desktop - free ad blocker for Windows, macOS and Linux.
+# MIT License - Copyright (c) 2026 Stillgate contributors
 #
-# How it works: OpenShield adds known ad / tracker / malware domains to the
+# How it works: Stillgate adds known ad / tracker / malware domains to the
 # system "hosts" file, pointing them to 0.0.0.0. Every program on the computer
 # (all browsers, games, apps) then fails to reach those servers, so ads never load.
-# Your own entries in the hosts file are kept; OpenShield only manages its own
+# Your own entries in the hosts file are kept; Stillgate only manages its own
 # clearly marked block and can remove it completely at any time.
 #
 # Run with no arguments for the window (opens in your browser), or use commands:
-#   openshield enable | disable | update | status
-#   openshield allow <domain> | block <domain> | unallow <domain> | unblock <domain>
-#   openshield autoupdate on|off
+#   stillgate enable | disable | update | status
+#   stillgate allow <domain> | block <domain> | unallow <domain> | unblock <domain>
+#   stillgate autoupdate on|off
 # Changing the hosts file needs Administrator (Windows) or root (Linux).
 
 import argparse
@@ -33,14 +33,18 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-APP = "OpenShield"
-VERSION = "1.2.0"
+APP = "Stillgate"
+VERSION = "2.0.0"
 IS_WIN = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
-LIST_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
-MARK_START = "# >>> OpenShield START - managed automatically, do not edit inside this block >>>"
-MARK_END = "# <<< OpenShield END <<<"
-BLOCK_RE = re.compile(re.escape(MARK_START) + r".*?" + re.escape(MARK_END) + r"\n?", re.S)
+LIST_URL = "https://raw.githubusercontent.com/Mr-OpenR/OpenShield/main/lists/stillgate-hosts.txt"
+MARK_START = "# >>> Stillgate START - managed automatically, do not edit inside this block >>>"
+MARK_END = "# <<< Stillgate END <<<"
+# Blocks written by the earlier name (OpenShield 1.x) are recognised, so an upgrade removes them.
+LEGACY_START = "# >>> OpenShield START - managed automatically, do not edit inside this block >>>"
+LEGACY_END = "# <<< OpenShield END <<<"
+BLOCK_RE = re.compile(r"(?:%s|%s).*?(?:%s|%s)\n?" % (re.escape(MARK_START), re.escape(LEGACY_START),
+                                                   re.escape(MARK_END), re.escape(LEGACY_END)), re.S)
 IGNORED = {"localhost", "localhost.localdomain", "local", "broadcasthost", "ip6-localhost",
            "ip6-loopback", "ip6-localnet", "ip6-mcastprefix", "ip6-allnodes", "ip6-allrouters",
            "ip6-allhosts", "0.0.0.0"}
@@ -61,21 +65,21 @@ LOCK = threading.RLock()
 # --------------------------------------------------------------------------- paths
 
 def hosts_path():
-    if os.environ.get("OPENSHIELD_HOSTS"):  # for testing
-        return os.environ["OPENSHIELD_HOSTS"]
+    if os.environ.get("STILLGATE_HOSTS"):  # for testing
+        return os.environ["STILLGATE_HOSTS"]
     if IS_WIN:
         return os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "drivers", "etc", "hosts")
     return "/etc/hosts"
 
 
 def data_dir():
-    if os.environ.get("OPENSHIELD_DATA"):  # for testing
-        return os.environ["OPENSHIELD_DATA"]
+    if os.environ.get("STILLGATE_DATA"):  # for testing
+        return os.environ["STILLGATE_DATA"]
     if IS_WIN:
         return os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), APP)
     if IS_MAC:
-        return "/Library/Application Support/OpenShield"
-    return "/var/lib/openshield"
+        return "/Library/Application Support/Stillgate"
+    return "/var/lib/stillgate"
 
 
 def resource(name):
@@ -113,10 +117,23 @@ def need_admin():
             sys.exit("Please run this command in a terminal opened with 'Run as administrator'.")
         if IS_MAC and getattr(sys, "frozen", False):
             sys.exit("Please run this command with sudo, for example:\n  sudo " + sys.executable + " " + " ".join(sys.argv[1:]))
-        sys.exit("Please run this command with sudo, for example:  sudo openshield " + " ".join(sys.argv[1:]))
+        sys.exit("Please run this command with sudo, for example:  sudo stillgate " + " ".join(sys.argv[1:]))
 
 
 # --------------------------------------------------------------------------- config
+
+def migrate_old_data():
+    """First start after the rename: copy rules and settings from the old OpenShield data folder."""
+    new = data_dir()
+    old = new.replace("Stillgate", "OpenShield").replace("stillgate", "openshield")
+    if old == new or os.path.exists(os.path.join(new, "config.json")) or not os.path.isdir(old):
+        return
+    os.makedirs(new, exist_ok=True)
+    for name in ("config.json", "downloaded_hosts.txt", "hosts.original.backup"):
+        src = os.path.join(old, name)
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(new, name))
+
 
 def load_config():
     cfg = {"allow": [], "block": [], "auto_update": False, "last_update": 0, "lang": ""}
@@ -189,7 +206,7 @@ def ssl_context():
 
 
 def download_list():
-    req = urllib.request.Request(LIST_URL, headers={"User-Agent": "OpenShield-Desktop/" + VERSION})
+    req = urllib.request.Request(LIST_URL, headers={"User-Agent": "Stillgate-Desktop/" + VERSION})
     with urllib.request.urlopen(req, timeout=60, context=ssl_context()) as r:
         text = r.read().decode("utf-8", "replace")
     domains = parse_list(text)
@@ -278,8 +295,8 @@ def managed_count(text=None):
 def build_block(domains):
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = [MARK_START,
-             "# OpenShield %s - %d blocked domains - updated %s" % (VERSION, len(domains), now),
-             "# To remove: open OpenShield and turn protection OFF (or run: openshield disable)."]
+             "# Stillgate %s - %d blocked domains - updated %s" % (VERSION, len(domains), now),
+             "# To remove: open Stillgate and turn protection OFF (or run: stillgate disable)."]
     ordered = sorted(domains)
     # Windows reads hosts files faster with several names per line (max 9).
     per_line = 9 if IS_WIN else 1
@@ -307,7 +324,7 @@ def flush_dns():
 
 def is_enabled():
     try:
-        return MARK_START in read_hosts()
+        return bool(BLOCK_RE.search(read_hosts()))
     except OSError:
         return False
 
@@ -382,11 +399,14 @@ def set_rule(kind, domain, add=True):
 
 # --------------------------------------------------------------------------- auto update
 
-UNIT_SERVICE = "/etc/systemd/system/openshield-update.service"
-UNIT_TIMER = "/etc/systemd/system/openshield-update.timer"
-CRON_FILE = "/etc/cron.daily/openshield"
-WIN_TASK = "OpenShield Daily Update"
-MAC_LABEL = "com.openshield.update"
+UNIT_SERVICE = "/etc/systemd/system/stillgate-update.service"
+UNIT_TIMER = "/etc/systemd/system/stillgate-update.timer"
+CRON_FILE = "/etc/cron.daily/stillgate"
+WIN_TASK = "Stillgate Daily Update"
+OLD_WIN_TASK = "OpenShield Daily Update"
+OLD_UNITS = ("/etc/systemd/system/openshield-update.service", "/etc/systemd/system/openshield-update.timer",
+             "/etc/cron.daily/openshield")
+MAC_LABEL = "com.stillgate.update"
 MAC_DAEMON = "/Library/LaunchDaemons/" + MAC_LABEL + ".plist"
 UPDATE_HOUR, UPDATE_MINUTE = 13, 17
 _sched_cache = {"time": 0.0, "value": False}
@@ -397,17 +417,17 @@ def install_stable_copy():
     if IS_WIN and not getattr(sys, "frozen", False):
         here = os.path.dirname(os.path.abspath(__file__))
         bundled = os.path.join(here, "python", "pythonw.exe")
-        if os.path.exists(bundled):  # installed by OpenShield-Windows-Setup.exe
+        if os.path.exists(bundled):  # installed by Stillgate-Windows-Setup.exe
             return [bundled, os.path.abspath(__file__)]
     if IS_WIN:
         dst_dir = data_dir()
         os.makedirs(dst_dir, exist_ok=True)
         if getattr(sys, "frozen", False):
-            dst = os.path.join(dst_dir, "OpenShield.exe")
+            dst = os.path.join(dst_dir, "Stillgate.exe")
             if os.path.abspath(sys.executable).lower() != dst.lower():
                 shutil.copyfile(sys.executable, dst)
             return [dst]
-        dst = os.path.join(dst_dir, "openshield.py")
+        dst = os.path.join(dst_dir, "stillgate.py")
         shutil.copyfile(os.path.abspath(__file__), dst)
         b = resource("blocklist_builtin.txt")
         if b:
@@ -420,36 +440,36 @@ def install_stable_copy():
             exe = os.path.abspath(sys.executable)
             app = exe.split(".app/Contents/")[0] + ".app" if ".app/Contents/" in exe else None
             if app:
-                dst_app = os.path.join(base, "OpenShield.app")
+                dst_app = os.path.join(base, "Stillgate.app")
                 if os.path.abspath(app) != dst_app:
                     if os.path.exists(dst_app):
                         shutil.rmtree(dst_app)
                     shutil.copytree(app, dst_app, symlinks=True)
                 return [os.path.join(dst_app, "Contents", "MacOS", os.path.basename(exe))]
-            dst = os.path.join(base, "openshield")
+            dst = os.path.join(base, "stillgate")
             if exe != dst:
                 shutil.copyfile(exe, dst)
                 os.chmod(dst, 0o755)
             return [dst]
-        dst = os.path.join(base, "openshield.py")
+        dst = os.path.join(base, "stillgate.py")
         shutil.copyfile(os.path.abspath(__file__), dst)
         b = resource("blocklist_builtin.txt")
         if b:
             shutil.copyfile(b, os.path.join(base, "blocklist_builtin.txt"))
         return ["/usr/bin/env", "python3", dst]
     if getattr(sys, "frozen", False):
-        dst = "/usr/local/bin/openshield"
+        dst = "/usr/local/bin/stillgate"
         if os.path.abspath(sys.executable) != dst:
             shutil.copyfile(sys.executable, dst)
             os.chmod(dst, 0o755)
         return [dst]
-    lib = "/usr/local/lib/openshield"
+    lib = "/usr/local/lib/stillgate"
     os.makedirs(lib, exist_ok=True)
-    shutil.copyfile(os.path.abspath(__file__), os.path.join(lib, "openshield.py"))
+    shutil.copyfile(os.path.abspath(__file__), os.path.join(lib, "stillgate.py"))
     b = resource("blocklist_builtin.txt")
     if b:
         shutil.copyfile(b, os.path.join(lib, "blocklist_builtin.txt"))
-    return ["/usr/bin/env", "python3", os.path.join(lib, "openshield.py")]
+    return ["/usr/bin/env", "python3", os.path.join(lib, "stillgate.py")]
 
 
 def has_systemd():
@@ -475,7 +495,7 @@ def windows_task_xml(cmd):
     args = subprocess.list2cmdline(cmd[1:])
     return ('<?xml version="1.0" encoding="UTF-16"?>\n'
             '<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">\n'
-            '  <RegistrationInfo><Description>Daily OpenShield blocklist update (free ad blocker, MIT License)'
+            '  <RegistrationInfo><Description>Daily Stillgate blocklist update (free ad blocker, MIT License)'
             '</Description></RegistrationInfo>\n'
             '  <Triggers><CalendarTrigger><StartBoundary>%s</StartBoundary><Enabled>true</Enabled>'
             '<ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers>\n'
@@ -524,7 +544,7 @@ def scheduler_installed():
         code, _ = _quiet(["launchctl", "print", "system/" + MAC_LABEL])
         return code == 0
     if has_systemd() and os.path.exists(UNIT_TIMER):
-        code, _ = _quiet(["systemctl", "is-enabled", "openshield-update.timer"])
+        code, _ = _quiet(["systemctl", "is-enabled", "stillgate-update.timer"])
         return code == 0
     return os.path.exists(CRON_FILE)
 
@@ -533,6 +553,7 @@ def set_auto_update(on):
     """Turns the daily update on or off. Raises RuntimeError with the reason if the system refuses."""
     with LOCK:
         if IS_WIN:
+            _quiet(["schtasks", "/Delete", "/F", "/TN", OLD_WIN_TASK])
             if on:
                 _windows_task_on(install_stable_copy() + ["update"])
             else:
@@ -554,6 +575,11 @@ def set_auto_update(on):
                 os.remove(MAC_DAEMON)
         else:
             import shlex
+            for old in OLD_UNITS:
+                if os.path.exists(old) and not (on and old.endswith(".service") and has_systemd()):
+                    if old.endswith("timer") or old.endswith("service"):
+                        _quiet(["systemctl", "disable", "--now", os.path.basename(old)])
+                    os.remove(old)
             cmd = " ".join(shlex.quote(c) for c in install_stable_copy() + ["update"])
             if on:
                 if has_systemd():
@@ -561,25 +587,25 @@ def set_auto_update(on):
                         if os.path.exists(p):
                             os.remove(p)
                     with open(UNIT_SERVICE, "w") as f:
-                        f.write("[Unit]\nDescription=OpenShield ad blocker - update blocklist\n"
+                        f.write("[Unit]\nDescription=Stillgate ad blocker - update blocklist\n"
                                 "Wants=network-online.target\nAfter=network-online.target\n\n"
                                 "[Service]\nType=oneshot\nExecStart=%s\n" % cmd)
                     with open(UNIT_TIMER, "w") as f:
-                        f.write("[Unit]\nDescription=Daily OpenShield blocklist update\n\n"
+                        f.write("[Unit]\nDescription=Daily Stillgate blocklist update\n\n"
                                 "[Timer]\nOnCalendar=*-*-* %02d:%02d:00\nRandomizedDelaySec=10min\n"
                                 "Persistent=true\n\n[Install]\nWantedBy=timers.target\n"
                                 % (UPDATE_HOUR, UPDATE_MINUTE))
                     _quiet(["systemctl", "daemon-reload"])
-                    code, out = _quiet(["systemctl", "enable", "--now", "openshield-update.timer"])
+                    code, out = _quiet(["systemctl", "enable", "--now", "stillgate-update.timer"])
                     if code != 0:
                         raise RuntimeError("systemd could not enable the daily timer: " + out)
                 else:
                     with open(CRON_FILE, "w") as f:
-                        f.write("#!/bin/sh\n# OpenShield daily blocklist update\n%s >/dev/null 2>&1\n" % cmd)
+                        f.write("#!/bin/sh\n# Stillgate daily blocklist update\n%s >/dev/null 2>&1\n" % cmd)
                     os.chmod(CRON_FILE, 0o755)
             else:
                 if os.path.exists(UNIT_TIMER):
-                    _quiet(["systemctl", "disable", "--now", "openshield-update.timer"])
+                    _quiet(["systemctl", "disable", "--now", "stillgate-update.timer"])
                 for p in (UNIT_TIMER, UNIT_SERVICE, CRON_FILE):
                     if os.path.exists(p):
                         os.remove(p)
@@ -604,7 +630,7 @@ def log_line(msg):
     """Keeps a small log in the data folder, so a scheduled update that failed can be checked."""
     try:
         os.makedirs(data_dir(), exist_ok=True)
-        path = os.path.join(data_dir(), "openshield.log")
+        path = os.path.join(data_dir(), "stillgate.log")
         with open(path, "a", encoding="utf-8") as f:
             f.write("%s  %s\n" % (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), msg))
         if os.path.getsize(path) > 200_000:
@@ -622,7 +648,7 @@ def state(with_scheduler=True):
     cfg = load_config()
     try:
         text = read_hosts()
-        enabled = MARK_START in text
+        enabled = bool(BLOCK_RE.search(text))
         count = managed_count(text)
         error = ""
     except OSError as e:
@@ -685,7 +711,7 @@ class Server:
                 u = urlparse(self.path)
                 if u.path == "/":
                     if parse_qs(u.query).get("t", [""])[0] != srv.token:
-                        return self._send(403, "Please start OpenShield again.", "text/plain; charset=utf-8")
+                        return self._send(403, "Please start Stillgate again.", "text/plain; charset=utf-8")
                     return self._send(200, PAGE, "text/html; charset=utf-8")
                 if u.path == "/icon.png":
                     p = resource("icon256.png")
@@ -817,14 +843,14 @@ def win_message(msg, wait=True):
         return
     try:
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, msg, "OpenShield", 0x40)
+        ctypes.windll.user32.MessageBoxW(None, msg, "Stillgate", 0x40)
     except Exception:
         pass
 
 
 def mac_alert(msg):
     try:
-        subprocess.run(["osascript", "-e", 'display alert "OpenShield" message "%s"' % msg.replace('"', "'")],
+        subprocess.run(["osascript", "-e", 'display alert "Stillgate" message "%s"' % msg.replace('"', "'")],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
     except Exception:
         pass
@@ -839,9 +865,9 @@ def native_window_available():
 
 
 def show_native_window(url):
-    """Shows OpenShield in its own window, not in a browser tab. Blocks until the window is closed.
+    """Shows Stillgate in its own window, not in a browser tab. Blocks until the window is closed.
     Returns False if no window could be created, so the caller can use the browser instead."""
-    if os.environ.get("OPENSHIELD_NO_WINDOW"):
+    if os.environ.get("STILLGATE_NO_WINDOW"):
         return False
     try:
         import webview
@@ -875,7 +901,7 @@ def start_window():
         worker = threading.Thread(target=srv.run, daemon=True)
         worker.start()
         if not wait_for_port(port, 20):
-            print("OpenShield did not start.")
+            print("Stillgate did not start.")
             return
         if show_native_window(url):
             srv.stop()
@@ -889,22 +915,22 @@ def start_window():
             srv.stop()
         return
 
-    print("OpenShield %s - starting..." % VERSION)
+    print("Stillgate %s - starting..." % VERSION)
     cmd = self_command() + server_args
     if IS_MAC:
         import shlex
         shell = " ".join(shlex.quote(c) for c in cmd) + " >/dev/null 2>&1 &"
         script = ('do shell script "%s" with administrator privileges with prompt '
-                  '"OpenShield needs your password to change the hosts file."'
+                  '"Stillgate needs your password to change the hosts file."'
                   % shell.replace("\\", "\\\\").replace('"', '\\"'))
         if subprocess.run(["osascript", "-e", script]).returncode != 0:
-            mac_alert("OpenShield was not allowed to change the hosts file.")
+            mac_alert("Stillgate was not allowed to change the hosts file.")
             return
     elif IS_WIN:
         import ctypes
         rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", cmd[0], subprocess.list2cmdline(cmd[1:]), None, 0)
         if rc <= 32:
-            win_message("OpenShield needs administrator permission to change the hosts file.\n"
+            win_message("Stillgate needs administrator permission to change the hosts file.\n"
                         "Please open it again and choose Yes.")
             return
     else:
@@ -912,7 +938,7 @@ def start_window():
         if gui and shutil.which("pkexec"):
             subprocess.Popen(["pkexec"] + cmd, start_new_session=True)
         elif sys.stdin.isatty() and shutil.which("sudo"):
-            print("OpenShield needs your password to change /etc/hosts.")
+            print("Stillgate needs your password to change /etc/hosts.")
             if subprocess.run(["sudo", "-v"]).returncode != 0:
                 return
             subprocess.Popen(["sudo", "-n"] + cmd, start_new_session=True,
@@ -921,11 +947,11 @@ def start_window():
             sys.exit("Please run:  sudo " + " ".join(self_command()))
 
     if not wait_for_port(port, 120):
-        print("OpenShield did not start (permission denied or blocked).")
+        print("Stillgate did not start (permission denied or blocked).")
         if IS_MAC:
-            mac_alert("OpenShield did not start. Please try again.")
+            mac_alert("Stillgate did not start. Please try again.")
         if IS_WIN:
-            win_message("OpenShield did not start. Please try again.")
+            win_message("Stillgate did not start. Please try again.")
         return
     # The window runs as the normal user; only the server above has administrator rights.
     if show_native_window(url):
@@ -933,7 +959,7 @@ def start_window():
         return
     print("Window: " + url)
     open_browser(url)
-    print("The OpenShield window is open in your browser. You can close this console.")
+    print("The Stillgate window is open in your browser. You can close this console.")
     if IS_WIN and sys.stdout is not None:
         time.sleep(3)
 
@@ -941,7 +967,7 @@ def start_window():
 # --------------------------------------------------------------------------- command line
 
 def main():
-    ap = argparse.ArgumentParser(prog="openshield", description="OpenShield - free ad blocker (hosts file).")
+    ap = argparse.ArgumentParser(prog="stillgate", description="Stillgate - free ad blocker (hosts file).")
     ap.add_argument("command", nargs="?", default="window",
                     choices=["window", "enable", "disable", "update", "status", "allow", "block",
                              "unallow", "unblock", "autoupdate", "version"])
@@ -951,6 +977,7 @@ def main():
     ap.add_argument("--token", help=argparse.SUPPRESS)
     # macOS may pass a "-psn_..." argument when an app bundle is opened from Finder.
     a = ap.parse_args([x for x in sys.argv[1:] if not x.startswith("-psn_")])
+    migrate_old_data()
 
     if a.server:
         if not is_admin() or not a.port or not a.token:
@@ -960,12 +987,12 @@ def main():
 
     c = a.command
     if c == "version":
-        print("OpenShield", VERSION)
+        print("Stillgate", VERSION)
     elif c == "window":
         start_window()
     elif c == "status":
         st = state()
-        print("OpenShield %s on %s" % (VERSION, st["os"]))
+        print("Stillgate %s on %s" % (VERSION, st["os"]))
         print("Protection : %s" % ("ON" if st["enabled"] else "OFF"))
         print("Blocked    : %d domains" % st["rules"])
         print("Last update: %s" % (datetime.fromtimestamp(st["last_update"]).strftime("%Y-%m-%d %H:%M")
@@ -979,22 +1006,22 @@ def main():
             print("Protection ON - %d domains blocked." % enable())
         elif c == "disable":
             disable()
-            print("Protection OFF - OpenShield entries removed from the hosts file.")
+            print("Protection OFF - Stillgate entries removed from the hosts file.")
         elif c == "update":
             try:
                 n = update()
             except Exception as e:
-                sys.exit("Update failed: %s  (details in %s)" % (e, os.path.join(data_dir(), "openshield.log")))
+                sys.exit("Update failed: %s  (details in %s)" % (e, os.path.join(data_dir(), "stillgate.log")))
             print("Blocklist updated: %d domains%s." % (n, "" if is_enabled() else " (protection is OFF)"))
         elif c in ("allow", "block", "unallow", "unblock"):
             if not a.value:
-                sys.exit("Please give a domain, e.g.  openshield %s example.com" % c)
+                sys.exit("Please give a domain, e.g.  stillgate %s example.com" % c)
             kind = "allow" if c in ("allow", "unallow") else "block"
             d = set_rule(kind, a.value, add=not c.startswith("un"))
             print("%s: %s" % (c, d))
         elif c == "autoupdate":
             if a.value not in ("on", "off"):
-                sys.exit("Use:  openshield autoupdate on   or   openshield autoupdate off")
+                sys.exit("Use:  stillgate autoupdate on   or   stillgate autoupdate off")
             try:
                 set_auto_update(a.value == "on")
             except RuntimeError as e:
@@ -1009,7 +1036,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenShield</title>
+<title>Stillgate</title>
 <link rel="icon" href="/icon.png">
 <style>
   :root { --bg:#0B1220; --card:#152033; --stroke:#22304A; --text:#F1F5F9; --muted:#94A3B8;
@@ -1069,7 +1096,7 @@ PAGE = r"""<!doctype html>
 <main>
   <header>
     <img src="/icon.png" alt="">
-    <div><h1>OpenShield</h1><p class="tag" data-t="tagline"></p></div>
+    <div><h1>Stillgate</h1><p class="tag" data-t="tagline"></p></div>
     <div class="langs">
       <button data-lang="en">EN</button><button data-lang="ar">العربية</button><button data-lang="zh">中文</button>
     </div>
@@ -1120,7 +1147,7 @@ const T = {
    statusOn:"Protected — ads and trackers are blocked in every browser and app",
    statusOff:"Not protected — click the button to start", working:"Working…",
    rules:"Blocked domains", lastUpdate:"List updated", never:"never",
-   listTitle:"Blocklist", listInfo:"Built-in list + Steven Black unified hosts (ads & malware, ~88,000 domains).",
+   listTitle:"Blocklist", listInfo:"Built-in list + Stillgate list: ads, trackers and malware (~25,000 domains, MIT-licensed sources).",
    update:"Update blocklist now", auto:"Update automatically every day",
    autoOn:"Scheduled daily at 13:17. If the computer was off then, it updates as soon as it is on again.",
    autoOff:"Not scheduled. Turn the switch on to update automatically every day.",
@@ -1129,15 +1156,15 @@ const T = {
    allowed:"allowed", blocked:"blocked", noRules:"No custom rules yet.",
    tipsTitle:"Good to know",
    tips:"Restart your browser after turning protection on or off. Protection keeps working after you close this window and after a restart. If a website breaks, add it to “Always allow”.",
-   quit:"Close this window (protection stays on)", closed:"OpenShield window closed. Start the app again to make changes.",
+   quit:"Close this window (protection stays on)", closed:"Stillgate window closed. Start the app again to make changes.",
    done:"Done", invalid:"Please enter a domain, like ads.example.com", err:"Error: ",
    enabledMsg:n=>`Protection ON — ${n} domains blocked`, updatedMsg:n=>`Blocklist updated — ${n} domains`,
-   notAdmin:"OpenShield is not running with administrator rights, so it cannot change the hosts file." },
+   notAdmin:"Stillgate is not running with administrator rights, so it cannot change the hosts file." },
  ar: { tagline:"مانع إعلانات مجاني ومفتوح المصدر لجهاز الكمبيوتر بالكامل", on:"تشغيل", off:"إيقاف",
    statusOn:"محمي — يتم حظر الإعلانات وأدوات التتبع في كل المتصفحات والبرامج",
    statusOff:"غير محمي — اضغط على الزر للبدء", working:"جارٍ العمل…",
    rules:"النطاقات المحظورة", lastUpdate:"آخر تحديث للقائمة", never:"أبدًا",
-   listTitle:"قائمة الحظر", listInfo:"القائمة المدمجة + قائمة Steven Black الموحدة (إعلانات وبرمجيات ضارة، نحو 88,000 نطاق).",
+   listTitle:"قائمة الحظر", listInfo:"القائمة المدمجة + قائمة Stillgate الموحدة (إعلانات وبرمجيات ضارة، نحو 25,000 نطاق).",
    update:"تحديث قائمة الحظر الآن", auto:"التحديث تلقائيًا كل يوم",
    autoOn:"مجدول كل يوم الساعة 13:17. إذا كان الجهاز مغلقًا في ذلك الوقت، يتم التحديث فور تشغيله.",
    autoOff:"غير مجدول. فعّل المفتاح للتحديث تلقائيًا كل يوم.",
@@ -1146,15 +1173,15 @@ const T = {
    allowed:"مسموح", blocked:"محظور", noRules:"لا توجد قواعد خاصة بعد.",
    tipsTitle:"معلومات مفيدة",
    tips:"أعد تشغيل المتصفح بعد تشغيل الحماية أو إيقافها. تبقى الحماية تعمل بعد إغلاق هذه النافذة وبعد إعادة تشغيل الجهاز. إذا تعطل موقع، أضفه إلى «السماح دائمًا».",
-   quit:"إغلاق هذه النافذة (تبقى الحماية تعمل)", closed:"تم إغلاق نافذة OpenShield. شغّل البرنامج مرة أخرى لإجراء تغييرات.",
+   quit:"إغلاق هذه النافذة (تبقى الحماية تعمل)", closed:"تم إغلاق نافذة Stillgate. شغّل البرنامج مرة أخرى لإجراء تغييرات.",
    done:"تم", invalid:"أدخل نطاقًا صحيحًا، مثل ads.example.com", err:"خطأ: ",
    enabledMsg:n=>`الحماية تعمل — تم حظر ${n} نطاق`, updatedMsg:n=>`تم تحديث القائمة — ${n} نطاق`,
-   notAdmin:"لا يعمل OpenShield بصلاحيات المسؤول، لذلك لا يمكنه تعديل ملف hosts." },
+   notAdmin:"لا يعمل Stillgate بصلاحيات المسؤول، لذلك لا يمكنه تعديل ملف hosts." },
  zh: { tagline:"免费开源的全电脑广告拦截器", on:"开", off:"关",
    statusOn:"已保护 — 所有浏览器和应用中的广告与跟踪器都会被拦截",
    statusOff:"未保护 — 点击按钮开始", working:"处理中…",
    rules:"已拦截域名", lastUpdate:"列表更新时间", never:"从未",
-   listTitle:"拦截列表", listInfo:"内置列表 + Steven Black 统一 hosts（广告和恶意软件，约 88,000 个域名）。",
+   listTitle:"拦截列表", listInfo:"内置列表 + Stillgate（广告和恶意软件，约 25,000 个域名）。",
    update:"立即更新拦截列表", auto:"每天自动更新",
    autoOn:"已设定每天 13:17 运行。如果当时电脑关机，开机后会立即补做更新。",
    autoOff:"未设定。打开开关即可每天自动更新。",
@@ -1163,10 +1190,10 @@ const T = {
    allowed:"放行", blocked:"拦截", noRules:"还没有自定义规则。",
    tipsTitle:"小贴士",
    tips:"开启或关闭保护后请重启浏览器。关闭此窗口或重启电脑后，保护依然有效。如果某个网站无法正常使用，请把它加入“始终放行”。",
-   quit:"关闭此窗口（保护保持开启）", closed:"OpenShield 窗口已关闭。如需更改，请重新打开程序。",
+   quit:"关闭此窗口（保护保持开启）", closed:"Stillgate 窗口已关闭。如需更改，请重新打开程序。",
    done:"完成", invalid:"请输入域名，例如 ads.example.com", err:"错误：",
    enabledMsg:n=>`保护已开启 — 已拦截 ${n} 个域名`, updatedMsg:n=>`列表已更新 — ${n} 个域名`,
-   notAdmin:"OpenShield 没有以管理员权限运行，无法修改 hosts 文件。" }
+   notAdmin:"Stillgate 没有以管理员权限运行，无法修改 hosts 文件。" }
 };
 const token = new URLSearchParams(location.search).get("t");
 history.replaceState(null, "", "/?t=" + token);
@@ -1209,7 +1236,7 @@ function render() {
   if (S.last_error) { ai.textContent += " " + t.autoErr + S.last_error; ai.style.color = "var(--danger)"; }
   else { ai.style.color = ""; ai.textContent += " " + (S.last_update ? t.autoLast + new Date(S.last_update * 1000).toLocaleString(lang === "ar" ? "ar-EG" : lang) : t.autoNever); }
   ["update","allow","block","auto"].forEach(id => $(id).disabled = busy || dead);
-  $("ver").textContent = `OpenShield ${S.version} · ${S.os} · MIT License`;
+  $("ver").textContent = `Stillgate ${S.version} · ${S.os} · MIT License`;
   const w = $("warn");
   if (!S.admin || S.error) { w.style.display = "block"; w.textContent = S.error || t.notAdmin; } else w.style.display = "none";
   const ul = $("rulesList"); ul.innerHTML = "";

@@ -1,18 +1,18 @@
 <div dir="rtl">
 
-# OpenShield لنظام Windows
+# Stillgate لنظام Windows
 
 **[English](../en/windows.md) · [العربية](windows.md) · [中文](../zh/windows.md)**
 
 يحظر الإعلانات وأدوات التتبع والمواقع الضارة في **كل المتصفحات والبرامج** على جهازك — Chrome و Edge و Firefox
 والألعاب و Spotify وكل شيء. يعمل على **Windows 10 و Windows 11** (64 بت). مجاني برخصة MIT.
 
-**طريقة العمل:** يضيف OpenShield نحو 87,000 نطاق للإعلانات والبرمجيات الضارة إلى ملف `hosts` في ويندوز
+**طريقة العمل:** يضيف Stillgate نحو 87,000 نطاق للإعلانات والبرمجيات الضارة إلى ملف `hosts` في ويندوز
 (`C:\Windows\System32\drivers\etc\hosts`) ويوجّهها إلى `0.0.0.0`. لا يعمل أي برنامج في الخلفية،
-لذلك **لا يوجد أي بطء**. تبقى إدخالاتك الخاصة كما هي، وإيقاف OpenShield يزيل كل ما أضافه.
+لذلك **لا يوجد أي بطء**. تبقى إدخالاتك الخاصة كما هي، وإيقاف Stillgate يزيل كل ما أضافه.
 
 **مصمم ليتوافق مع برامج الحماية (الإصدار 1.1.1 وما بعده):**
-- يعمل OpenShield على **بايثون الرسمي من python.org**، وملفاته `python.exe` و `pythonw.exe` موقّعة رقميًا من
+- يعمل Stillgate على **بايثون الرسمي من python.org**، وملفاته `python.exe` و `pythonw.exe` موقّعة رقميًا من
   *Python Software Foundation*. لا يوجد أي برنامج مضغوط أو ذاتي الاستخراج.
 - نطاقات مايكروسوفت نفسها (Windows Update والقياس عن بُعد و Bing و MSN و Office…) **لا تُحظر أبدًا** على ويندوز، لأن
   Windows Defender يعتبر أي ملف hosts يحظرها تهديدًا من نوع *«HostsFileHijack»*.
@@ -21,28 +21,28 @@
 
 ## 1. التنزيل
 
-نزّل **[OpenShield-Windows-Setup.exe](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Windows-Setup.exe)**
+نزّل **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Windows-Setup.exe)**
 (أو من [صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest)).
 
-> تقوم بالترقية من الإصدار 1.0 / 1.1 (`OpenShield-Windows.exe`)؟ احذف الملف القديم وثبّت هذا. تبقى إعداداتك محفوظة.
+> تقوم بالترقية من الإصدار 1.0 / 1.1 (`Stillgate-Windows.exe`)؟ احذف الملف القديم وثبّت هذا. تبقى إعداداتك محفوظة.
 
 ## 2. التثبيت
 
-1. انقر نقرًا مزدوجًا على **OpenShield-Windows-Setup.exe**.
+1. انقر نقرًا مزدوجًا على **Stillgate-Windows-Setup.exe**.
 2. إذا ظهرت **«قام Windows بحماية جهاز الكمبيوتر» (SmartScreen)**، انقر **مزيد من المعلومات ← تشغيل على أي حال**.
    (تظهر للبرامج الجديدة غير الموقّعة بشهادة شركة مدفوعة).
 3. **«هل تريد السماح لهذا التطبيق بإجراء تغييرات على جهازك؟»** ← **نعم**.
 4. اتبع خطوات التثبيت: وافق على رخصة MIT ← **التالي** ← (اختياري) *إنشاء اختصار على سطح المكتب* ← **تثبيت** ← **إنهاء**.
 
-يُثبَّت OpenShield في `C:\Program Files\OpenShield` ويظهر في **قائمة ابدأ**.
+يُثبَّت Stillgate في `C:\Program Files\Stillgate` ويظهر في **قائمة ابدأ**.
 
 ## 3. التشغيل
 
-1. افتح **OpenShield** من قائمة ابدأ (يُفتح تلقائيًا أيضًا بعد التثبيت).
+1. افتح **Stillgate** من قائمة ابدأ (يُفتح تلقائيًا أيضًا بعد التثبيت).
 2. يسأل ويندوز *«هل تريد السماح لهذا التطبيق بإجراء تغييرات؟»* ويعرض **Python** — ناشر موثّق
-   **Python Software Foundation**. هذا هو محرك OpenShield. انقر **نعم**.
+   **Python Software Foundation**. هذا هو محرك Stillgate. انقر **نعم**.
    (صلاحية المسؤول مطلوبة لأن ملف hosts تابع لنظام ويندوز).
-3. تُفتح OpenShield **في نافذة تطبيق خاصة بها** وليس في تبويب متصفح، وتتصل بجهازك فقط (`127.0.0.1`) ولا تخرج إلى الإنترنت.
+3. تُفتح Stillgate **في نافذة تطبيق خاصة بها** وليس في تبويب متصفح، وتتصل بجهازك فقط (`127.0.0.1`) ولا تخرج إلى الإنترنت.
 4. انقر الزر الكبير **إيقاف**. بعد بضع ثوانٍ يتحول إلى الأخضر **تشغيل** ويعرض عدد النطاقات المحظورة.
 5. **أعد تشغيل المتصفح** (أغلق كل نوافذه ثم افتحه من جديد).
 
@@ -56,44 +56,44 @@
 | الزر الكبير | تشغيل / إيقاف الحظر |
 | النطاقات المحظورة / آخر تحديث للقائمة | عدد النطاقات المحظورة وتاريخ القائمة |
 | تحديث قائمة الحظر الآن | ينزّل أحدث قائمة |
-| التحديث تلقائيًا كل يوم | ينشئ مهمة مجدولة باسم *OpenShield Daily Update* (تعمل يوميًا الساعة 13:17 بشكل مخفي؛ وإذا كان الجهاز مغلقًا في ذلك الوقت تعمل فور تشغيله) |
+| التحديث تلقائيًا كل يوم | ينشئ مهمة مجدولة باسم *Stillgate Daily Update* (تعمل يوميًا الساعة 13:17 بشكل مخفي؛ وإذا كان الجهاز مغلقًا في ذلك الوقت تعمل فور تشغيله) |
 | السماح دائمًا / الحظر دائمًا | قواعدك الخاصة (السماح بنطاق يشمل نطاقاته الفرعية) |
 | × بجانب القاعدة | يحذف القاعدة |
 | إغلاق هذه النافذة | يغلق صفحة التحكم. **تبقى الحماية تعمل.** |
 
-إغلاق نافذة OpenShield يغلق النافذة فقط، وتبقى الحماية تعمل. لتغيير الإعدادات لاحقًا، افتح OpenShield من قائمة ابدأ.
+إغلاق نافذة Stillgate يغلق النافذة فقط، وتبقى الحماية تعمل. لتغيير الإعدادات لاحقًا، افتح Stillgate من قائمة ابدأ.
 
 ## 5. سطر الأوامر (اختياري)
 
 افتح **Terminal / PowerShell كمسؤول** (انقر بزر الفأرة الأيمن على ابدأ ← *Terminal (Admin)*) ونفّذ:
 
 ```
-openshield status
-openshield enable
-openshield disable
-openshield update
-openshield allow example.com
-openshield block ads.example.com
-openshield unallow example.com
-openshield unblock ads.example.com
-openshield autoupdate on
+stillgate status
+stillgate enable
+stillgate disable
+stillgate update
+stillgate allow example.com
+stillgate block ads.example.com
+stillgate unallow example.com
+stillgate unblock ads.example.com
+stillgate autoupdate on
 ```
 
-(إذا لم يُعثر على `openshield`، افتح طرفية جديدة، أو استخدم `"C:\Program Files\OpenShield\openshield.cmd"`).
+(إذا لم يُعثر على `stillgate`، افتح طرفية جديدة، أو استخدم `"C:\Program Files\Stillgate\stillgate.cmd"`).
 
 ## 6. المشكلات
 
 **ما زال Windows Defender أو برنامج حماية آخر يحذّر**
 1. افتح **أمن Windows ← الحماية من الفيروسات والمخاطر ← محفوظات الحماية** وافتح أحدث عنصر.
-   انظر إلى **العناصر المتأثرة**: فقط العناصر التي تذكر `OpenShield` أو `hosts` أو `C:\Program Files\OpenShield` تخص OpenShield.
+   انظر إلى **العناصر المتأثرة**: فقط العناصر التي تذكر `Stillgate` أو `hosts` أو `C:\Program Files\Stillgate` تخص Stillgate.
    التنبيهات ذات التواريخ الأخرى أو الملفات الأخرى تخص برنامجًا مختلفًا.
-2. إذا كان التنبيه يخص OpenShield، اختر **الإجراءات ← السماح على الجهاز**، ثم افتح OpenShield مرة أخرى.
+2. إذا كان التنبيه يخص Stillgate، اختر **الإجراءات ← السماح على الجهاز**، ثم افتح Stillgate مرة أخرى.
 3. أبلغ مايكروسوفت عن الإنذار الخاطئ ليتم إصلاحه للجميع:
    **https://www.microsoft.com/en-us/wdsi/filesubmission** ← *Software developer* أو *Home customer* ← ارفع
-   `OpenShield-Windows-Setup.exe` ← اختر *Incorrectly detected as malware*.
-4. برامج الحماية الأخرى (Avast و Kaspersky و Norton…) قد يكون فيها خيار «حماية ملف hosts» — اسمح لـ OpenShield أو أوقف هذا الخيار.
+   `Stillgate-Windows-Setup.exe` ← اختر *Incorrectly detected as malware*.
+4. برامج الحماية الأخرى (Avast و Kaspersky و Norton…) قد يكون فيها خيار «حماية ملف hosts» — اسمح لـ Stillgate أو أوقف هذا الخيار.
 
-يمكنك التأكد أن الملف الذي نزّلته هو الأصلي: قارن ناتج `Get-FileHash .\OpenShield-Windows-Setup.exe` مع `SHA256SUMS.txt`
+يمكنك التأكد أن الملف الذي نزّلته هو الأصلي: قارن ناتج `Get-FileHash .\Stillgate-Windows-Setup.exe` مع `SHA256SUMS.txt`
 في صفحة الإصدارات. يُبنى المثبّت تلقائيًا بواسطة GitHub من الكود المصدري المنشور، ويُفحص كل إصدار ببرنامج Microsoft Defender قبل نشره.
 
 **ما زالت الإعلانات تظهر**
@@ -107,16 +107,16 @@ openshield autoupdate on
 **توقف موقع عن العمل**
 أضفه إلى **السماح دائمًا** (مثل `example.com`)، ثم أعد تحميل الصفحة.
 
-**«يحتاج OpenShield إلى صلاحية المسؤول»**
-لقد نقرت *لا* عند سؤال ويندوز. افتح OpenShield مرة أخرى وانقر **نعم**. في أجهزة العمل قد تحتاج إلى مسؤول تقنية المعلومات.
+**«يحتاج Stillgate إلى صلاحية المسؤول»**
+لقد نقرت *لا* عند سؤال ويندوز. افتح Stillgate مرة أخرى وانقر **نعم**. في أجهزة العمل قد تحتاج إلى مسؤول تقنية المعلومات.
 
 **التراجع عن كل شيء**
-افتح OpenShield وأوقف الحماية، أو ألغِ تثبيته (أدناه) — إلغاء التثبيت يزيل كل إدخالات OpenShield تلقائيًا.
-نسخة من ملف hosts الأصلي محفوظة في `C:\ProgramData\OpenShield\hosts.original.backup`.
+افتح Stillgate وأوقف الحماية، أو ألغِ تثبيته (أدناه) — إلغاء التثبيت يزيل كل إدخالات Stillgate تلقائيًا.
+نسخة من ملف hosts الأصلي محفوظة في `C:\ProgramData\Stillgate\hosts.original.backup`.
 
 ## 7. إلغاء التثبيت
 
-**الإعدادات ← التطبيقات ← التطبيقات المثبتة ← OpenShield ← ⋯ ← إلغاء التثبيت.**
-يزيل هذا إدخالات OpenShield من ملف hosts ومهمة التحديث اليومي وكل ملفات البرنامج. يعود ملف hosts تمامًا كما كان.
+**الإعدادات ← التطبيقات ← التطبيقات المثبتة ← Stillgate ← ⋯ ← إلغاء التثبيت.**
+يزيل هذا إدخالات Stillgate من ملف hosts ومهمة التحديث اليومي وكل ملفات البرنامج. يعود ملف hosts تمامًا كما كان.
 
 </div>

@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -42,10 +42,10 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class AdBlockVpnService extends VpnService implements Runnable {
 
-    static final String ACTION_START = "com.openshield.adblock.START";
-    static final String ACTION_STOP = "com.openshield.adblock.STOP";
+    static final String ACTION_START = "com.stillgate.adblock.START";
+    static final String ACTION_STOP = "com.stillgate.adblock.STOP";
 
-    private static final String TAG = "OpenShield";
+    private static final String TAG = "Stillgate";
     private static final String CHANNEL_ID = "protection";
     private static final int NOTIFICATION_ID = 1;
     private static final int FGS_TYPE_SPECIAL_USE = 0x40000000; // ServiceInfo, API 34
@@ -115,7 +115,7 @@ public class AdBlockVpnService extends VpnService implements Runnable {
         }
         pool = new ThreadPoolExecutor(4, 16, 30, TimeUnit.SECONDS,
                 new LinkedBlockingQueue<Runnable>(512), new ThreadPoolExecutor.DiscardOldestPolicy());
-        worker = new Thread(this, "OpenShield-DNS");
+        worker = new Thread(this, "Stillgate-DNS");
         worker.start();
     }
 

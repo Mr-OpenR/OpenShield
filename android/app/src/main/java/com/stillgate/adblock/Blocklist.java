@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import android.content.Context;
 
@@ -26,9 +26,9 @@ import java.util.Set;
  * The user's allow list always wins.
  */
 final class Blocklist {
-    /** Steven Black's unified hosts list (MIT licensed): ads + malware. */
+    /** Stillgate's blocklist: compiled only from MIT-licensed sources (see lists/ in the repository). */
     static final String DOWNLOAD_URL =
-            "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
+            "https://raw.githubusercontent.com/Mr-OpenR/OpenShield/main/lists/stillgate-hosts.txt";
 
     private static final String DOWNLOADED_FILE = "hosts_downloaded.txt";
     private static final String BUILTIN_ASSET = "blocklist_builtin.txt";
@@ -112,7 +112,7 @@ final class Blocklist {
         HttpURLConnection c = (HttpURLConnection) new URL(DOWNLOAD_URL).openConnection();
         c.setConnectTimeout(20_000);
         c.setReadTimeout(60_000);
-        c.setRequestProperty("User-Agent", "OpenShield-Android");
+        c.setRequestProperty("User-Agent", "Stillgate-Android");
         try {
             int code = c.getResponseCode();
             if (code != HttpURLConnection.HTTP_OK) throw new IOException("Server answered HTTP " + code);

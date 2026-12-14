@@ -1,4 +1,4 @@
-# OpenShield 华为 / 鸿蒙 HarmonyOS 版
+# Stillgate 华为 / 鸿蒙 HarmonyOS 版
 
 **[English](../en/harmonyos.md) · [العربية](../ar/harmonyos.md) · [中文](harmonyos.md)**
 
@@ -8,10 +8,10 @@
 
 | 你的版本 | 怎么做 |
 |---|---|
-| **HarmonyOS 2、3、4**（含 4.2）或 **EMUI** | OpenShield 应用可以完整使用 → 按 **A 部分** 操作 |
+| **HarmonyOS 2、3、4**（含 4.2）或 **EMUI** | Stillgate 应用可以完整使用 → 按 **A 部分** 操作 |
 | **HarmonyOS NEXT / 鸿蒙 5 及以上（纯血鸿蒙）** | 完全无法安装安卓应用 → 按 **B 部分** 操作 |
 
-OpenShield **不需要** 谷歌服务，所以在没有 GMS 的华为手机上也能正常使用。
+Stillgate **不需要** 谷歌服务，所以在没有 GMS 的华为手机上也能正常使用。
 
 ---
 
@@ -21,7 +21,7 @@ OpenShield **不需要** 谷歌服务，所以在没有 GMS 的华为手机上�
 
 用 **华为浏览器**（或任意浏览器）打开：
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk**
+**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
 
 > 如果 GitHub 打不开，可以在电脑上下载后通过数据线或华为分享传到手机。
 
@@ -38,17 +38,17 @@ OpenShield **不需要** 谷歌服务，所以在没有 GMS 的华为手机上�
 
 ### 3. 开启保护
 
-1. 点击大按钮 **关** → 在 *“OpenShield 想要设置 VPN 连接”* 中点击 **确定**。
+1. 点击大按钮 **关** → 在 *“Stillgate 想要设置 VPN 连接”* 中点击 **确定**。
 2. 允许通知。
 3. 按钮变成绿色 **开**。
 
-### 4. 防止鸿蒙关闭 OpenShield（华为手机很重要）
+### 4. 防止鸿蒙关闭 Stillgate（华为手机很重要）
 
 华为对后台应用管理非常严格：
 
-1. **设置 → 电池 → 应用启动管理** → 找到 **OpenShield** → 关闭 *自动管理* →
+1. **设置 → 电池 → 应用启动管理** → 找到 **Stillgate** → 关闭 *自动管理* →
    打开全部三项：**允许自启动**、**允许关联启动**、**允许后台活动** → **确定**。
-2. 打开最近任务，在 OpenShield 卡片上向下滑动将其 **锁定**（出现锁形图标）。
+2. 打开最近任务，在 Stillgate 卡片上向下滑动将其 **锁定**（出现锁形图标）。
 3. **设置 → 电池 → 更多电池设置** → 打开 **休眠时始终保持网络连接**（如有）。
 
 ### 5. 日常使用、常见问题与局限
@@ -63,7 +63,7 @@ OpenShield **不需要** 谷歌服务，所以在没有 GMS 的华为手机上�
 ## B 部分 — HarmonyOS NEXT / 鸿蒙 5+（无法安装应用）
 
 纯血鸿蒙（HarmonyOS NEXT）不能运行安卓应用，并且只能安装通过 **华为应用市场（AppGallery）** 签名的原生应用。
-因此任何从网上下载的免费应用（包括 OpenShield）都无法安装。但你仍然可以 **不安装任何东西** 来拦截广告：
+因此任何从网上下载的免费应用（包括 Stillgate）都无法安装。但你仍然可以 **不安装任何东西** 来拦截广告：
 
 ### 方案 1 — 在手机上使用拦截广告的 DNS（如果手机有该设置）
 
@@ -86,9 +86,9 @@ OpenShield **不需要** 谷歌服务，所以在没有 GMS 的华为手机上�
 
 （这是 AdGuard DNS 服务器。连接此 Wi-Fi 的所有手机、电视和电脑都会获得广告拦截，包括纯血鸿蒙设备。）
 
-### 方案 3 — 在电脑上使用 OpenShield
+### 方案 3 — 在电脑上使用 Stillgate
 
-在电脑上使用 **[OpenShield Windows 版](windows.md)** 或 **[OpenShield Linux 版](linux.md)**。
+在电脑上使用 **[Stillgate Windows 版](windows.md)** 或 **[Stillgate Linux 版](linux.md)**。
 
 > 在中国大陆，AdGuard DNS 可能较慢或无法访问。这种情况下方案 3 最可靠。
 

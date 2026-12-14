@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import java.util.Arrays;
 import java.util.Locale;

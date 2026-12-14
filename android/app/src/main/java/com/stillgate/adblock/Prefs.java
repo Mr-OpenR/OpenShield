@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -8,7 +8,7 @@ import java.util.Set;
 
 /** Small wrapper around SharedPreferences. */
 final class Prefs {
-    private static final String NAME = "openshield";
+    private static final String NAME = "stillgate";
 
     static final String KEY_ENABLED = "enabled";
     static final String KEY_UPSTREAM = "upstream";

@@ -28,24 +28,24 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "OPENSHIELD_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "STILLGATE_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           fi
       - name: Build APK
         working-directory: android
         env:
-          OPENSHIELD_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          OPENSHIELD_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          OPENSHIELD_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STILLGATE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          STILLGATE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STILLGATE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../dist
-          cp app/build/outputs/apk/release/*.apk ../dist/OpenShield-Android.apk
+          cp app/build/outputs/apk/release/*.apk ../dist/Stillgate-Android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: dist/OpenShield-Android.apk
+          path: dist/Stillgate-Android.apk
 
   windows:
     name: Windows
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/setup-python@v6   # only used to download pywebview wheels for Windows
         with:
           python-version: '3.12'
-      - name: Build OpenShield-Windows-Setup.exe
+      - name: Build Stillgate-Windows-Setup.exe
         working-directory: desktop
         shell: pwsh
         run: |
@@ -83,50 +83,50 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "pywebview could not be installed" }
           # Smoke test on a sample hosts file
           $py = "windows\build\python\python.exe"
-          & $py openshield.py version
+          & $py stillgate.py version
           & $py -c "import webview; print('pywebview import ok')"
           Set-Content -Path test-hosts -Value "127.0.0.1 localhost"
-          $env:OPENSHIELD_HOSTS = "$PWD\test-hosts"; $env:OPENSHIELD_DATA = "$PWD\test-data"
-          & $py openshield.py enable
-          if (-not (Select-String -Path test-hosts -Pattern "OpenShield START" -Quiet)) { throw "enable failed" }
+          $env:STILLGATE_HOSTS = "$PWD\test-hosts"; $env:STILLGATE_DATA = "$PWD\test-data"
+          & $py stillgate.py enable
+          if (-not (Select-String -Path test-hosts -Pattern "Stillgate START" -Quiet)) { throw "enable failed" }
           if (Select-String -Path test-hosts -Pattern "telemetry.microsoft.com" -Quiet) { throw "Microsoft domains must not be blocked on Windows" }
-          & $py openshield.py disable
-          if (Select-String -Path test-hosts -Pattern "OpenShield START" -Quiet) { throw "disable failed" }
+          & $py stillgate.py disable
+          if (Select-String -Path test-hosts -Pattern "Stillgate START" -Quiet) { throw "disable failed" }
           # Daily update: create the real Windows scheduled task, check that Windows accepts it and reports it
-          & $py openshield.py autoupdate on
+          & $py stillgate.py autoupdate on
           if ($LASTEXITCODE -ne 0) { throw "autoupdate on failed" }
-          if (-not (Select-String -Path "$env:OPENSHIELD_DATA\config.json" -Pattern '"auto_update": true' -Quiet)) { throw "autoupdate not saved" }
-          schtasks /Query /TN "OpenShield Daily Update" | Out-Host
+          if (-not (Select-String -Path "$env:STILLGATE_DATA\config.json" -Pattern '"auto_update": true' -Quiet)) { throw "autoupdate not saved" }
+          schtasks /Query /TN "Stillgate Daily Update" | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "Windows did not create the daily task" }
-          & $py openshield.py status | Out-Host
-          & $py openshield.py autoupdate off
-          schtasks /Query /TN "OpenShield Daily Update" 2>$null
+          & $py stillgate.py status | Out-Host
+          & $py stillgate.py autoupdate off
+          schtasks /Query /TN "Stillgate Daily Update" 2>$null
           if ($LASTEXITCODE -eq 0) { throw "daily task was not removed" }
-          Remove-Item Env:OPENSHIELD_HOSTS, Env:OPENSHIELD_DATA
+          Remove-Item Env:STILLGATE_HOSTS, Env:STILLGATE_DATA
           # Build the installer
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
-          $env:OPENSHIELD_VERSION = $version
-          & $iscc /Qp windows\openshield.iss
+          $env:STILLGATE_VERSION = $version
+          & $iscc /Qp windows\stillgate.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
       - name: Test install and uninstall
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          Start-Process dist\OpenShield-Windows-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon" -Wait
-          $app = "$env:ProgramFiles\OpenShield"
-          & "$app\python\python.exe" "$app\openshield.py" version
-          & "$app\openshield.cmd" status
+          Start-Process dist\Stillgate-Windows-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon" -Wait
+          $app = "$env:ProgramFiles\Stillgate"
+          & "$app\python\python.exe" "$app\stillgate.py" version
+          & "$app\stillgate.cmd" status
           Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
-          for ($i = 0; $i -lt 30 -and (Test-Path "$app\openshield.py"); $i++) { Start-Sleep 1 }
-          if (Test-Path "$app\openshield.py") { throw "uninstall failed" }
+          for ($i = 0; $i -lt 30 -and (Test-Path "$app\stillgate.py"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$app\stillgate.py") { throw "uninstall failed" }
       - name: Microsoft Defender scan
         shell: pwsh
         run: |
           $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
           if (-not (Test-Path $mp)) { Write-Host "Defender not available on this runner"; exit 0 }
           & $mp -SignatureUpdate | Out-Host
-          & $mp -Scan -ScanType 3 -File "$PWD\dist\OpenShield-Windows-Setup.exe" -DisableRemediation | Out-Host
+          & $mp -Scan -ScanType 3 -File "$PWD\dist\Stillgate-Windows-Setup.exe" -DisableRemediation | Out-Host
           $code = $LASTEXITCODE
           Write-Host "Defender exit code: $code (0 = no threats, 2 = threat found)"
           if ($code -eq 2) { throw "Microsoft Defender reported a threat" }
@@ -134,7 +134,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/OpenShield-Windows-Setup.exe
+          path: dist/Stillgate-Windows-Setup.exe
 
   linux:
     name: Linux
@@ -149,28 +149,28 @@ jobs:
         run: |
           python -m pip install -r requirements-build.txt
           cp ../android/app/src/main/assets/blocklist_builtin.txt .
-          pyinstaller --onefile --name openshield \
+          pyinstaller --onefile --name stillgate \
             --add-data "blocklist_builtin.txt:." --add-data "icon256.png:." \
-            --collect-data certifi openshield.py
-          ./dist/openshield version
+            --collect-data certifi stillgate.py
+          ./dist/stillgate version
           # smoke test on a sample hosts file
           printf '127.0.0.1 localhost\n' > "$PWD/test-hosts"
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" ./dist/openshield enable
-          grep -q "OpenShield START" test-hosts
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" ./dist/openshield disable
-          ! grep -q "OpenShield START" test-hosts
-          PKG=OpenShield-Linux-x86_64
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" ./dist/stillgate enable
+          grep -q "Stillgate START" test-hosts
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" ./dist/stillgate disable
+          ! grep -q "Stillgate START" test-hosts
+          PKG=Stillgate-Linux-x86_64
           mkdir -p "$PKG"
-          cp dist/openshield openshield.py blocklist_builtin.txt icon256.png \
-             linux/install.sh linux/uninstall.sh linux/openshield.desktop "$PKG/"
+          cp dist/stillgate stillgate.py blocklist_builtin.txt icon256.png \
+             linux/install.sh linux/uninstall.sh linux/stillgate.desktop "$PKG/"
           cp ../LICENSE "$PKG/"
-          chmod +x "$PKG/openshield" "$PKG/install.sh" "$PKG/uninstall.sh"
+          chmod +x "$PKG/stillgate" "$PKG/install.sh" "$PKG/uninstall.sh"
           mkdir -p ../dist
           tar -czf "../dist/$PKG.tar.gz" "$PKG"
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: dist/OpenShield-Linux-x86_64.tar.gz
+          path: dist/Stillgate-Linux-x86_64.tar.gz
 
   macos:
     name: macOS (${{ matrix.arch }})
@@ -188,31 +188,31 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Build OpenShield.app
+      - name: Build Stillgate.app
         working-directory: desktop
         run: |
           python -m pip install -r requirements-build.txt pillow "pywebview>=5,<7"
           cp ../android/app/src/main/assets/blocklist_builtin.txt .
-          pyinstaller --windowed --name OpenShield --icon icon256.png \
-            --osx-bundle-identifier com.openshield.desktop \
+          pyinstaller --windowed --name Stillgate --icon icon256.png \
+            --osx-bundle-identifier com.stillgate.desktop \
             --add-data "blocklist_builtin.txt:." --add-data "icon256.png:." \
-            --collect-data certifi --collect-all webview openshield.py
-          BIN=dist/OpenShield.app/Contents/MacOS/OpenShield
+            --collect-data certifi --collect-all webview stillgate.py
+          BIN=dist/Stillgate.app/Contents/MacOS/Stillgate
           "$BIN" version
           # smoke test on a sample hosts file + daily update (launchd)
           printf '127.0.0.1 localhost\n' > "$PWD/test-hosts"
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" enable
-          grep -q "OpenShield START" test-hosts
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" autoupdate on
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" autoupdate off
-          sudo OPENSHIELD_HOSTS="$PWD/test-hosts" OPENSHIELD_DATA="$PWD/test-data" "$BIN" disable
-          ! grep -q "OpenShield START" test-hosts
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" "$BIN" enable
+          grep -q "Stillgate START" test-hosts
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" "$BIN" autoupdate on
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" "$BIN" autoupdate off
+          sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" "$BIN" disable
+          ! grep -q "Stillgate START" test-hosts
           mkdir -p ../dist
-          ditto -c -k --keepParent dist/OpenShield.app "../dist/OpenShield-macOS-${{ matrix.arch }}.zip"
+          ditto -c -k --keepParent dist/Stillgate.app "../dist/Stillgate-macOS-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-${{ matrix.arch }}
-          path: dist/OpenShield-macOS-${{ matrix.arch }}.zip
+          path: dist/Stillgate-macOS-${{ matrix.arch }}.zip
 
   release:
     name: Publish GitHub release
@@ -228,7 +228,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Add iPhone / iPad / Mac profile
-        run: cp apple/OpenShield-iOS-Mac.mobileconfig dist/
+        run: cp apple/Stillgate-iOS-Mac.mobileconfig dist/
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Release tag
@@ -241,6 +241,6 @@ jobs:
           tag_name: ${{ steps.tag.outputs.tag }}
           target_commitish: ${{ github.sha }}
           make_latest: true
-          name: OpenShield ${{ steps.tag.outputs.tag }}
+          name: Stillgate ${{ steps.tag.outputs.tag }}
           body_path: docs/RELEASE_NOTES.md
           files: dist/*

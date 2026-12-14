@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenShield</string>
+    <string name="app_name">Stillgate</string>
     <string name="tagline">مانع إعلانات مجاني ومفتوح المصدر لجهازك بالكامل</string>
     <string name="power_desc">تشغيل أو إيقاف حظر الإعلانات</string>
     <string name="on">تشغيل</string>
@@ -17,7 +17,7 @@
     <string name="section_dns">خادم DNS للمواقع المسموح بها</string>
     <string name="section_list">قائمة الحظر</string>
     <string name="list_never">يتم استخدام القائمة المدمجة فقط. نزّل القائمة الكاملة لأفضل نتيجة.</string>
-    <string name="list_updated">القائمة الكاملة (Steven Black hosts) حُدّثت %1$s</string>
+    <string name="list_updated">القائمة الكاملة (Stillgate) حُدّثت %1$s</string>
     <string name="list_downloading">جارٍ تنزيل قائمة الحظر الكاملة…</string>
     <string name="list_done">✓ تم تحديث قائمة الحظر: %1$s نطاق</string>
     <string name="list_failed">تعذّر تحديث قائمة الحظر: %1$s</string>
@@ -43,14 +43,14 @@
     <string name="allow_recent_title">أي نطاق تريد السماح به؟</string>
 
     <string name="always_on">إبقاؤه يعمل دائمًا (إعدادات VPN في أندرويد)</string>
-    <string name="always_on_hint">اضغط على ⚙ بجانب OpenShield وفعّل \"شبكة VPN الدائمة\"</string>
+    <string name="always_on_hint">اضغط على ⚙ بجانب Stillgate وفعّل \"شبكة VPN الدائمة\"</string>
 
     <string name="warn_private_dns">⚠ تم ضبط DNS الخاص على \"%1$s\" وهذا يتجاوز حظر الإعلانات. اذهب إلى الإعدادات ← الشبكة ← DNS الخاص واختر \"إيقاف\" أو \"تلقائي\".</string>
-    <string name="vpn_denied">يحتاج OpenShield إلى إذن VPN لحظر الإعلانات. لا تغادر أي بيانات جهازك.</string>
+    <string name="vpn_denied">يحتاج Stillgate إلى إذن VPN لحظر الإعلانات. لا تغادر أي بيانات جهازك.</string>
     <string name="vpn_unavailable">خدمة VPN غير متوفرة على هذا الجهاز</string>
 
     <string name="channel_name">حالة الحماية</string>
-    <string name="notif_title">OpenShield يحظر الإعلانات</string>
+    <string name="notif_title">Stillgate يحظر الإعلانات</string>
     <string name="notif_text">اضغط للفتح · فلترة DNS نشطة</string>
     <string name="stop">إيقاف</string>
 
@@ -62,5 +62,5 @@
         <item>AliDNS – للصين  (223.5.5.5)</item>
     </string-array>
 
-    <string name="footer">OpenShield 1.0 · رخصة MIT · بلا حسابات، بلا تتبع، بلا جمع بيانات</string>
+    <string name="footer">Stillgate 2.0 · رخصة MIT · بلا حسابات، بلا تتبع، بلا جمع بيانات</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenShield</string>
+    <string name="app_name">Stillgate</string>
     <string name="tagline">免费开源的全设备广告拦截器</string>
     <string name="power_desc">开启或关闭广告拦截</string>
     <string name="on">开</string>
@@ -17,7 +17,7 @@
     <string name="section_dns">放行网站使用的 DNS 服务器</string>
     <string name="section_list">拦截列表</string>
     <string name="list_never">目前只使用内置列表。下载完整列表效果最佳。</string>
-    <string name="list_updated">完整列表（Steven Black hosts）更新于 %1$s</string>
+    <string name="list_updated">完整列表（Stillgate）更新于 %1$s</string>
     <string name="list_downloading">正在下载完整拦截列表…</string>
     <string name="list_done">✓ 拦截列表已更新：%1$s 个域名</string>
     <string name="list_failed">无法更新拦截列表：%1$s</string>
@@ -43,14 +43,14 @@
     <string name="allow_recent_title">要放行哪个域名？</string>
 
     <string name="always_on">保持始终开启（Android VPN 设置）</string>
-    <string name="always_on_hint">点击 OpenShield 旁边的 ⚙，开启“始终开启的 VPN”</string>
+    <string name="always_on_hint">点击 Stillgate 旁边的 ⚙，开启“始终开启的 VPN”</string>
 
     <string name="warn_private_dns">⚠ 私人 DNS 已设为“%1$s”，这会绕过广告拦截。请前往 设置 → 网络 → 私人 DNS，选择“关闭”或“自动”。</string>
-    <string name="vpn_denied">OpenShield 需要 VPN 权限才能拦截广告。任何数据都不会离开你的设备。</string>
+    <string name="vpn_denied">Stillgate 需要 VPN 权限才能拦截广告。任何数据都不会离开你的设备。</string>
     <string name="vpn_unavailable">此设备不支持 VPN</string>
 
     <string name="channel_name">保护状态</string>
-    <string name="notif_title">OpenShield 正在拦截广告</string>
+    <string name="notif_title">Stillgate 正在拦截广告</string>
     <string name="notif_text">点击打开 · DNS 过滤已启用</string>
     <string name="stop">停止</string>
 
@@ -62,5 +62,5 @@
         <item>阿里 DNS – 中国大陆推荐  (223.5.5.5)</item>
     </string-array>
 
-    <string name="footer">OpenShield 1.0 · MIT 许可证 · 无账号、无跟踪、不收集数据</string>
+    <string name="footer">Stillgate 2.0 · MIT 许可证 · 无账号、无跟踪、不收集数据</string>
 </resources>

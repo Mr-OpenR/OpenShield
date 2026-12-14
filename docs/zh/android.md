@@ -1,4 +1,4 @@
-# OpenShield 安卓手机和平板版
+# Stillgate 安卓手机和平板版
 
 **[English](../en/android.md) · [العربية](../ar/android.md) · [中文](android.md)**
 
@@ -11,10 +11,10 @@
 
 在手机上用 Chrome（或任何浏览器）打开以下链接：
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk**
+**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
 
 或打开 [Releases 发布页面](https://github.com/Mr-OpenR/OpenShield/releases/latest)，点击
-`OpenShield-Android.apk`。如果浏览器提示 *“此类文件可能会损害您的设备”*，点击 **仍然下载**。
+`Stillgate-Android.apk`。如果浏览器提示 *“此类文件可能会损害您的设备”*，点击 **仍然下载**。
 本应用是开源的，所有不是来自应用商店的应用都会出现这个提示。
 
 ## 2. 安装
@@ -32,24 +32,24 @@
 ## 3. 开启保护
 
 1. 点击大圆形按钮 **关**。
-2. 系统弹出 *“连接请求 — OpenShield 想要设置 VPN 连接”*，点击 **确定**。
-   这个 VPN **只在你的手机内部运行**，不会把任何数据发送给 OpenShield 或其他任何人。
+2. 系统弹出 *“连接请求 — Stillgate 想要设置 VPN 连接”*，点击 **确定**。
+   这个 VPN **只在你的手机内部运行**，不会把任何数据发送给 Stillgate 或其他任何人。
 3. Android 13 及以上：请允许 **通知**，以便看到保护正在运行。
 4. 按钮变成绿色 **开**，状态栏出现钥匙图标 🔑。
 
-首次启动时应用会下载完整拦截列表（约 88,000 个域名），需要联网几秒钟。
+首次启动时应用会下载完整拦截列表（约 25,000 个域名），需要联网几秒钟。
 
 ## 4. 保持始终开启（推荐）
 
-1. 在 OpenShield 中点击 **保持始终开启（Android VPN 设置）**。
-2. 点击 **OpenShield** 旁边的 ⚙。
+1. 在 Stillgate 中点击 **保持始终开启（Android VPN 设置）**。
+2. 点击 **Stillgate** 旁边的 ⚙。
 3. 打开 **始终开启的 VPN**。*屏蔽未使用 VPN 的连接* 请保持 **关闭**。
 
-如果之前是开启状态，手机重启后 OpenShield 也会自动重新开启。
+如果之前是开启状态，手机重启后 Stillgate 也会自动重新开启。
 
 **电池优化（三星、小米、华为、OPPO、vivo、一加）：** 这些手机可能会关闭后台应用。
-请进入 **设置 → 应用 → OpenShield → 电池**，选择 **无限制** / **不限制**。
-小米手机还需为 OpenShield 打开 **自启动**。华为手机请在 **应用启动管理** 中改为手动管理并全部允许。
+请进入 **设置 → 应用 → Stillgate → 电池**，选择 **无限制** / **不限制**。
+小米手机还需为 Stillgate 打开 **自启动**。华为手机请在 **应用启动管理** 中改为手动管理并全部允许。
 
 ## 5. 日常使用
 
@@ -75,12 +75,12 @@
 - 点击 **更新拦截列表**。
 
 **某个应用或网站无法正常使用**
-打开 OpenShield，点击 **最近拦截** 列表，选择要放行的域名。或者输入域名后点击 **始终放行**。
+打开 Stillgate，点击 **最近拦截** 列表，选择要放行的域名。或者输入域名后点击 **始终放行**。
 
 **“此设备不支持 VPN” / 其他 VPN 应用**
-Android 同一时间只允许一个 VPN。开启其他 VPN 应用会关闭 OpenShield。
+Android 同一时间只允许一个 VPN。开启其他 VPN 应用会关闭 Stillgate。
 
-**OpenShield 自己关闭了**
+**Stillgate 自己关闭了**
 把电池设置为 **无限制**（见第 4 节），并打开 **始终开启的 VPN**。
 
 ## 7. 无法拦截的内容
@@ -93,11 +93,11 @@ DNS 拦截可以阻止来自广告服务器的广告：横幅、弹窗、大多�
 
 - **更新：** 从 Releases 页面下载最新 APK，直接覆盖安装。
   如果提示 *“未安装应用”*（签名已变化），请先卸载旧版本。
-- **卸载：** 长按 OpenShield 图标 → **卸载**。不会留下任何残留。
+- **卸载：** 长按 Stillgate 图标 → **卸载**。不会留下任何残留。
 
 ## 9. 隐私
 
-OpenShield 没有服务器、没有账号、没有统计分析、没有广告。它只会连接：
+Stillgate 没有服务器、没有账号、没有统计分析、没有广告。它只会连接：
 你选择的 DNS 服务器（用于正常查询）以及 `raw.githubusercontent.com`（用于下载拦截列表）。
 完整源代码就在本仓库中。
 

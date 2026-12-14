@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -302,7 +302,7 @@ public class MainActivity extends Activity {
             public void run() {
                 Blocklist.load(getApplicationContext());
             }
-        }, "OpenShield-load").start();
+        }, "Stillgate-load").start();
     }
 
     private void downloadList(final boolean userAsked) {
@@ -332,7 +332,7 @@ public class MainActivity extends Activity {
                     }
                 });
             }
-        }, "OpenShield-download").start();
+        }, "Stillgate-download").start();
     }
 
     private void addCustom(String addKey, String removeKey) {

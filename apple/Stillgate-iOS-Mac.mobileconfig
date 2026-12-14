@@ -22,9 +22,9 @@
 			<key>PayloadDescription</key>
 			<string>Encrypted DNS (DNS-over-HTTPS) that blocks ads and trackers in all apps and browsers.</string>
 			<key>PayloadDisplayName</key>
-			<string>OpenShield DNS (AdGuard ad blocking)</string>
+			<string>Stillgate DNS (AdGuard ad blocking)</string>
 			<key>PayloadIdentifier</key>
-			<string>com.openshield.dns.adguard.settings</string>
+			<string>com.stillgate.dns.adguard.settings</string>
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
@@ -36,13 +36,13 @@
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>OpenShield: free ad blocker for iPhone, iPad and Mac. Blocks ads and trackers system-wide using AdGuard DNS over HTTPS. Remove it any time in Settings &gt; General &gt; VPN &amp; Device Management. MIT License - github.com/Mr-OpenR/OpenShield</string>
+	<string>Stillgate: free ad blocker for iPhone, iPad and Mac. Blocks ads and trackers system-wide using AdGuard DNS over HTTPS. Remove it any time in Settings &gt; General &gt; VPN &amp; Device Management. MIT License - github.com/Mr-OpenR/OpenShield</string>
 	<key>PayloadDisplayName</key>
-	<string>OpenShield Ad Blocker</string>
+	<string>Stillgate Ad Blocker</string>
 	<key>PayloadIdentifier</key>
-	<string>com.openshield.dns.adguard</string>
+	<string>com.stillgate.dns.adguard</string>
 	<key>PayloadOrganization</key>
-	<string>OpenShield (open source)</string>
+	<string>Stillgate (open source)</string>
 	<key>PayloadRemovalDisallowed</key>
 	<false/>
 	<key>PayloadType</key>

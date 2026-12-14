@@ -1,4 +1,4 @@
-package com.openshield.adblock;
+package com.stillgate.adblock;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

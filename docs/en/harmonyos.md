@@ -1,4 +1,4 @@
-# OpenShield for Huawei / HarmonyOS
+# Stillgate for Huawei / HarmonyOS
 
 **[English](harmonyos.md) · [العربية](../ar/harmonyos.md) · [中文](../zh/harmonyos.md)**
 
@@ -8,10 +8,10 @@ Open **Settings → About phone** and look at **HarmonyOS version**.
 
 | Your version | What to do |
 |---|---|
-| **HarmonyOS 2, 3, 4** (incl. 4.2) or **EMUI** | The OpenShield app works fully → follow **Part A** |
+| **HarmonyOS 2, 3, 4** (incl. 4.2) or **EMUI** | The Stillgate app works fully → follow **Part A** |
 | **HarmonyOS NEXT / HarmonyOS 5 or newer** | Android apps cannot be installed at all → follow **Part B** |
 
-OpenShield does **not** need Google services, so it works on Huawei phones without Google.
+Stillgate does **not** need Google services, so it works on Huawei phones without Google.
 
 ---
 
@@ -21,7 +21,7 @@ OpenShield does **not** need Google services, so it works on Huawei phones witho
 
 Open this link in **Huawei Browser** (or any browser):
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/OpenShield-Android.apk**
+**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
 
 ### 2. Allow the installation
 
@@ -36,17 +36,17 @@ Huawei protects phones with **Pure Mode** (纯净模式), which only allows AppG
 
 ### 3. Turn it on
 
-1. Tap the big **OFF** button → **OK** on *"OpenShield wants to set up a VPN connection"*.
+1. Tap the big **OFF** button → **OK** on *"Stillgate wants to set up a VPN connection"*.
 2. Allow notifications.
 3. The button turns green **ON**.
 
-### 4. Stop HarmonyOS from closing OpenShield (important on Huawei)
+### 4. Stop HarmonyOS from closing Stillgate (important on Huawei)
 
 Huawei is very strict with background apps:
 
-1. **Settings → Battery → App launch** → find **OpenShield** → switch off *Manage automatically* →
+1. **Settings → Battery → App launch** → find **Stillgate** → switch off *Manage automatically* →
    turn **on** all three: **Auto-launch**, **Secondary launch**, **Run in background** → **OK**.
-2. Open recent apps, swipe down on OpenShield to **lock** it (a lock icon appears).
+2. Open recent apps, swipe down on Stillgate to **lock** it (a lock icon appears).
 3. **Settings → Battery → More battery settings** → turn on **Stay connected when device is asleep** (if present).
 
 ### 5. Daily use, problems, limits
@@ -61,7 +61,7 @@ Huawei tips:
 ## Part B — HarmonyOS NEXT / HarmonyOS 5+ (no app possible)
 
 HarmonyOS NEXT does not run Android apps, and it only installs native apps that are signed through
-**Huawei AppGallery**. That means no free app downloaded from the web — OpenShield or any other — can be installed
+**Huawei AppGallery**. That means no free app downloaded from the web — Stillgate or any other — can be installed
 on it. You can still block ads on these phones **without installing anything**:
 
 ### Option 1 — Ad-blocking DNS on the phone (if your phone has the setting)
@@ -85,9 +85,9 @@ Open your router's admin page (often `192.168.1.1` or `192.168.3.1` for Huawei r
 
 (These are AdGuard DNS servers. Every phone, TV and PC on your Wi-Fi gets ad blocking, including HarmonyOS NEXT.)
 
-### Option 3 — Use OpenShield on your computer
+### Option 3 — Use Stillgate on your computer
 
-Use **[OpenShield for Windows](windows.md)** or **[OpenShield for Linux](linux.md)** on your PC.
+Use **[Stillgate for Windows](windows.md)** or **[Stillgate for Linux](linux.md)** on your PC.
 
 > In mainland China, AdGuard DNS may be slow or unreachable. In that case Option 3 is the most reliable.
 

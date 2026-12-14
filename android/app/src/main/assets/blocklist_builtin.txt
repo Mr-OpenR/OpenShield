@@ -1,6 +1,6 @@
-# OpenShield built-in blocklist (MIT License).
+# Stillgate built-in blocklist (MIT License).
 # Each domain here is blocked together with all of its subdomains.
-# The full Steven Black hosts list is downloaded by the app on first start.
+# The full list (lists/stillgate-hosts.txt, MIT licensed) is downloaded by the app on first start.
 
 # --- Google ad networks
 doubleclick.net
