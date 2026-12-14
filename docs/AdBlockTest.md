@@ -25,3 +25,7 @@ need a browser extension; a hosts file alone does not pass them, so a low score 
 - YouTube video ads and in-app ads in games or social apps are not caught by DNS or hosts blocking.
 - AdBlockTest's own page licence is CC BY-NC-SA 4.0. Stillgate is free and non-commercial. The
   screenshots show the test page's result, and are shared here for credit and as test evidence.
+
+## Status
+
+The AdBlockTest job has been added to the build but has not yet been confirmed by a green CI run from this page's build session. Its screenshots and results appear on the latest release only after that job succeeds.
