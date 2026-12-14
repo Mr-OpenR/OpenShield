@@ -1,3 +1,9 @@
+## OpenShield 1.2.0
+
+**Windows and Mac:** OpenShield now opens in its own app window, not in a browser tab. · **ويندوز وMac:** تُفتح OpenShield الآن في نافذة تطبيق خاصة بها بدلًا من تبويب المتصفح. · **Windows 与 Mac：** OpenShield 现在以独立应用窗口打开，不再是浏览器标签页。
+
+**Fixed — daily automatic update:** the task now runs at 13:17 and catches up as soon as the computer is on again if it was off (Windows, Mac, Linux). The switch shows what the system really has. Failed updates are shown in the window and written to `openshield.log`. · **تم الإصلاح — التحديث اليومي التلقائي:** تعمل المهمة الساعة 13:17 وتلحق بالتحديث فور تشغيل الجهاز إذا كان مغلقًا، ويعرض المفتاح الحالة الفعلية للنظام، وتُعرض أخطاء التحديث في النافذة وتُكتب في `openshield.log`. · **修复——每天自动更新：** 任务每天 13:17 运行；如果当时电脑关机，开机后会补做更新。开关显示系统中的真实状态，更新失败会在窗口中显示并写入 `openshield.log`。
+
 ## OpenShield 1.1.1
 
 **Windows:** new installer that runs on the official signed Python and never blocks Microsoft domains — fixes Microsoft Defender warnings. · **ويندوز:** مثبّت جديد يعمل على بايثون الرسمي الموقّع ولا يحظر نطاقات مايكروسوفت — يحل تحذيرات Microsoft Defender. · **Windows：** 新安装程序基于官方签名 Python，且不拦截微软域名 —— 解决 Microsoft Defender 误报。

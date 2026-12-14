@@ -41,7 +41,7 @@ OpenShield is installed in `C:\Program Files\OpenShield` and appears in the **St
 2. Windows asks *"Do you want to allow this app to make changes?"* and shows **Python** — verified publisher
    **Python Software Foundation**. That is OpenShield's engine. Click **Yes**.
    (Administrator permission is needed because the hosts file belongs to Windows.)
-3. The OpenShield window opens **in your web browser** — a private page on your own PC (`http://127.0.0.1:…`),
+3. The OpenShield window opens **as its own app window**, not in a browser tab. It talks only to your own PC (`127.0.0.1`),
    nothing is online.
 4. Click the big **OFF** button. After a few seconds it turns green **ON** and shows the number of blocked domains.
 5. **Restart your browser** (close all its windows and open it again).
@@ -56,12 +56,12 @@ Choose your language with the **EN / العربية / 中文** buttons at the to
 | Big button | Turns blocking ON / OFF |
 | Blocked domains / List updated | How many domains are blocked and the list date |
 | Update blocklist now | Downloads the newest list |
-| Update automatically every day | Creates a Windows scheduled task *OpenShield Daily Update* (runs daily, invisible) |
+| Update automatically every day | Creates a Windows scheduled task *OpenShield Daily Update* (runs every day at 13:17, invisible; if the PC was off then, it runs as soon as it is on again) |
 | Always allow / Always block | Your own rules (allowing a domain also allows its subdomains) |
 | × next to a rule | Deletes the rule |
 | Close this window | Closes the control page. **Protection stays on.** |
 
-The page also closes itself about 10 minutes after you close the browser tab. To change settings later,
+Closing the OpenShield window only closes the window; protection stays on. To change settings later,
 open OpenShield from the Start menu again.
 
 ## 5. Command line (optional)

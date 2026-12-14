@@ -56,7 +56,7 @@ xattr -dr com.apple.quarantine /Applications/OpenShield.app
 ### 4. 开启保护
 
 1. 打开 **OpenShield**。macOS 提示：*“OpenShield 需要你的密码来修改 hosts 文件”* → 输入 Mac 登录密码 → **好**。
-2. OpenShield 窗口会在 **浏览器中** 打开（你 Mac 上的本地私有页面，`http://127.0.0.1:…`）。
+2. OpenShield 会以 **独立应用窗口** 打开（不是浏览器标签页），只与你的 Mac 通信（`127.0.0.1`）。
 3. 点击大圆形按钮 **关** → 变成绿色 **开**。
 4. **重启浏览器**（Cmd+Q 后重新打开）。
 

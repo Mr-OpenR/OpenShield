@@ -52,6 +52,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6   # only used to download pywebview wheels for Windows
+        with:
+          python-version: '3.12'
       - name: Build OpenShield-Windows-Setup.exe
         working-directory: desktop
         shell: pwsh
@@ -68,9 +71,20 @@ jobs:
             Write-Host "$exe signature: $($sig.Status) - $($sig.SignerCertificate.Subject)"
             if ($sig.Status -ne "Valid") { throw "$exe is not validly signed" }
           }
+          # Window library (pywebview). The signed python.exe is not modified; the libraries
+          # go into Lib\site-packages, which the embeddable Python reads once it is listed in its ._pth file.
+          $pth = Get-ChildItem windows\build\python\python*._pth | Select-Object -First 1
+          $pthLines = Get-Content $pth.FullName | ForEach-Object { if ($_ -match '^\s*#\s*import site') { 'import site' } else { $_ } }
+          if ($pthLines -notcontains 'Lib\site-packages') { $pthLines += 'Lib\site-packages' }
+          Set-Content -Path $pth.FullName -Value $pthLines
+          New-Item -ItemType Directory -Force windows\build\python\Lib\site-packages | Out-Null
+          python -m pip install --target windows\build\python\Lib\site-packages --platform win_amd64 `
+            --python-version 3.12 --implementation cp --only-binary=:all: --upgrade "pywebview>=5,<7"
+          if ($LASTEXITCODE -ne 0) { throw "pywebview could not be downloaded" }
           # Smoke test on a sample hosts file
           $py = "windows\build\python\python.exe"
           & $py openshield.py version
+          & $py -c "import webview; print('pywebview', webview.__version__)"
           Set-Content -Path test-hosts -Value "127.0.0.1 localhost"
           $env:OPENSHIELD_HOSTS = "$PWD\test-hosts"; $env:OPENSHIELD_DATA = "$PWD\test-data"
           & $py openshield.py enable
@@ -167,12 +181,12 @@ jobs:
       - name: Build OpenShield.app
         working-directory: desktop
         run: |
-          python -m pip install -r requirements-build.txt pillow
+          python -m pip install -r requirements-build.txt pillow "pywebview>=5,<7"
           cp ../android/app/src/main/assets/blocklist_builtin.txt .
           pyinstaller --windowed --name OpenShield --icon icon256.png \
             --osx-bundle-identifier com.openshield.desktop \
             --add-data "blocklist_builtin.txt:." --add-data "icon256.png:." \
-            --collect-data certifi openshield.py
+            --collect-data certifi --collect-all webview openshield.py
           BIN=dist/OpenShield.app/Contents/MacOS/OpenShield
           "$BIN" version
           # smoke test on a sample hosts file + daily update (launchd)

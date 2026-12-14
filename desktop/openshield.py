@@ -34,7 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 APP = "OpenShield"
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 IS_WIN = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
 LIST_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
@@ -335,14 +335,28 @@ def disable():
         flush_dns()
 
 
-def update():
-    with LOCK:
-        n = download_list()
-        cfg = load_config()
+def record_update(ok, text):
+    cfg = load_config()
+    if ok:
         cfg["last_update"] = int(time.time())
-        save_config(cfg)
-        if is_enabled():
-            enable(download_if_missing=False)
+        cfg["last_error"] = ""
+    else:
+        cfg["last_error"] = datetime.now().strftime("%Y-%m-%d %H:%M") + ": " + text[:300]
+    save_config(cfg)
+    log_line(("update ok: " if ok else "update FAILED: ") + text)
+
+
+def update():
+    """Downloads the newest list and applies it if protection is on. Used by the daily task too."""
+    with LOCK:
+        try:
+            n = download_list()
+            if is_enabled():
+                enable(download_if_missing=False)
+        except Exception as e:
+            record_update(False, str(e) or e.__class__.__name__)
+            raise
+        record_update(True, "%d domains" % n)
         return n
 
 
@@ -372,7 +386,10 @@ UNIT_SERVICE = "/etc/systemd/system/openshield-update.service"
 UNIT_TIMER = "/etc/systemd/system/openshield-update.timer"
 CRON_FILE = "/etc/cron.daily/openshield"
 WIN_TASK = "OpenShield Daily Update"
-MAC_DAEMON = "/Library/LaunchDaemons/com.openshield.update.plist"
+MAC_LABEL = "com.openshield.update"
+MAC_DAEMON = "/Library/LaunchDaemons/" + MAC_LABEL + ".plist"
+UPDATE_HOUR, UPDATE_MINUTE = 13, 17
+_sched_cache = {"time": 0.0, "value": False}
 
 
 def install_stable_copy():
@@ -439,71 +456,169 @@ def has_systemd():
     return os.path.isdir("/run/systemd/system") and shutil.which("systemctl") is not None
 
 
+def _quiet(cmd):
+    """Runs a command and returns (exit code, text output)."""
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return p.returncode, p.stdout.decode("utf-8", "replace").strip()
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, str(e)
+
+
+def windows_task_xml(cmd):
+    """Task definition: runs every day at 13:17, and once more as soon as the PC is on again
+    if it was off at that time (StartWhenAvailable). Without this, the task was skipped
+    whenever the computer was asleep or turned off at 13:17."""
+    from xml.sax.saxutils import escape
+    start = datetime.now().strftime("%Y-%m-%dT") + "%02d:%02d:00" % (UPDATE_HOUR, UPDATE_MINUTE)
+    args = subprocess.list2cmdline(cmd[1:])
+    return ('<?xml version="1.0" encoding="UTF-16"?>\n'
+            '<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">\n'
+            '  <RegistrationInfo><Description>Daily OpenShield blocklist update (free ad blocker, MIT License)'
+            '</Description></RegistrationInfo>\n'
+            '  <Triggers><CalendarTrigger><StartBoundary>%s</StartBoundary><Enabled>true</Enabled>'
+            '<ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers>\n'
+            '  <Principals><Principal id="Author"><UserId>S-1-5-18</UserId>'
+            '<RunLevel>HighestAvailable</RunLevel></Principal></Principals>\n'
+            '  <Settings>\n'
+            '    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\n'
+            '    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\n'
+            '    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\n'
+            '    <StartWhenAvailable>true</StartWhenAvailable>\n'
+            '    <RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>\n'
+            '    <AllowStartOnDemand>true</AllowStartOnDemand>\n'
+            '    <Enabled>true</Enabled>\n'
+            '    <Hidden>true</Hidden>\n'
+            '    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>\n'
+            '  </Settings>\n'
+            '  <Actions Context="Author"><Exec><Command>%s</Command><Arguments>%s</Arguments>'
+            '<WorkingDirectory>%s</WorkingDirectory></Exec></Actions>\n'
+            '</Task>\n') % (start, escape(cmd[0]), escape(args), escape(os.path.dirname(cmd[0]) or "."))
+
+
+def _windows_task_on(cmd):
+    os.makedirs(data_dir(), exist_ok=True)
+    xml_path = os.path.join(data_dir(), "update-task.xml")
+    with open(xml_path, "w", encoding="utf-16") as f:
+        f.write(windows_task_xml(cmd))
+    try:
+        code, out = _quiet(["schtasks", "/Create", "/F", "/TN", WIN_TASK, "/XML", xml_path])
+    finally:
+        try:
+            os.remove(xml_path)
+        except OSError:
+            pass
+    if code != 0:
+        raise RuntimeError("Windows could not create the daily task: " + out)
+
+
+def scheduler_installed():
+    """True only if the operating system really has the daily job (not just our saved setting)."""
+    if IS_WIN:
+        code, _ = _quiet(["schtasks", "/Query", "/TN", WIN_TASK])
+        return code == 0
+    if IS_MAC:
+        if not os.path.exists(MAC_DAEMON):
+            return False
+        code, _ = _quiet(["launchctl", "print", "system/" + MAC_LABEL])
+        return code == 0
+    if has_systemd() and os.path.exists(UNIT_TIMER):
+        code, _ = _quiet(["systemctl", "is-enabled", "openshield-update.timer"])
+        return code == 0
+    return os.path.exists(CRON_FILE)
+
+
 def set_auto_update(on):
+    """Turns the daily update on or off. Raises RuntimeError with the reason if the system refuses."""
     with LOCK:
         if IS_WIN:
             if on:
-                cmd = install_stable_copy() + ["update"]
-                tr = subprocess.list2cmdline(cmd)
-                subprocess.run(["schtasks", "/Create", "/F", "/TN", WIN_TASK, "/SC", "DAILY", "/ST", "13:17",
-                                "/RU", "SYSTEM", "/RL", "HIGHEST", "/TR", tr], check=True,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                _windows_task_on(install_stable_copy() + ["update"])
             else:
-                subprocess.run(["schtasks", "/Delete", "/F", "/TN", WIN_TASK],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                _quiet(["schtasks", "/Delete", "/F", "/TN", WIN_TASK])
         elif IS_MAC:
             import plistlib
-            subprocess.run(["launchctl", "bootout", "system/com.openshield.update"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            _quiet(["launchctl", "bootout", "system/" + MAC_LABEL])
             if on:
+                cmd = install_stable_copy() + ["update"]
                 with open(MAC_DAEMON, "wb") as f:
-                    plistlib.dump({"Label": "com.openshield.update",
-                                   "ProgramArguments": install_stable_copy() + ["update"],
-                                   "StartCalendarInterval": {"Hour": 13, "Minute": 17},
+                    plistlib.dump({"Label": MAC_LABEL, "ProgramArguments": cmd,
+                                   "StartCalendarInterval": {"Hour": UPDATE_HOUR, "Minute": UPDATE_MINUTE},
                                    "RunAtLoad": False}, f)
                 os.chmod(MAC_DAEMON, 0o644)
-                subprocess.run(["launchctl", "bootstrap", "system", MAC_DAEMON], check=True,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                code, out = _quiet(["launchctl", "bootstrap", "system", MAC_DAEMON])
+                if code != 0:
+                    raise RuntimeError("macOS could not start the daily task: " + out)
             elif os.path.exists(MAC_DAEMON):
                 os.remove(MAC_DAEMON)
         else:
+            import shlex
+            cmd = " ".join(shlex.quote(c) for c in install_stable_copy() + ["update"])
             if on:
-                cmd = " ".join(install_stable_copy() + ["update"])
                 if has_systemd():
+                    for p in (CRON_FILE,):
+                        if os.path.exists(p):
+                            os.remove(p)
                     with open(UNIT_SERVICE, "w") as f:
                         f.write("[Unit]\nDescription=OpenShield ad blocker - update blocklist\n"
                                 "Wants=network-online.target\nAfter=network-online.target\n\n"
                                 "[Service]\nType=oneshot\nExecStart=%s\n" % cmd)
                     with open(UNIT_TIMER, "w") as f:
                         f.write("[Unit]\nDescription=Daily OpenShield blocklist update\n\n"
-                                "[Timer]\nOnCalendar=daily\nRandomizedDelaySec=1h\nPersistent=true\n\n"
-                                "[Install]\nWantedBy=timers.target\n")
-                    subprocess.run(["systemctl", "daemon-reload"], check=False)
-                    subprocess.run(["systemctl", "enable", "--now", "openshield-update.timer"], check=True,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                "[Timer]\nOnCalendar=*-*-* %02d:%02d:00\nRandomizedDelaySec=10min\n"
+                                "Persistent=true\n\n[Install]\nWantedBy=timers.target\n"
+                                % (UPDATE_HOUR, UPDATE_MINUTE))
+                    _quiet(["systemctl", "daemon-reload"])
+                    code, out = _quiet(["systemctl", "enable", "--now", "openshield-update.timer"])
+                    if code != 0:
+                        raise RuntimeError("systemd could not enable the daily timer: " + out)
                 else:
                     with open(CRON_FILE, "w") as f:
                         f.write("#!/bin/sh\n# OpenShield daily blocklist update\n%s >/dev/null 2>&1\n" % cmd)
                     os.chmod(CRON_FILE, 0o755)
             else:
                 if os.path.exists(UNIT_TIMER):
-                    subprocess.run(["systemctl", "disable", "--now", "openshield-update.timer"],
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    _quiet(["systemctl", "disable", "--now", "openshield-update.timer"])
                 for p in (UNIT_TIMER, UNIT_SERVICE, CRON_FILE):
                     if os.path.exists(p):
                         os.remove(p)
                 if has_systemd():
-                    subprocess.run(["systemctl", "daemon-reload"], check=False)
+                    _quiet(["systemctl", "daemon-reload"])
         cfg = load_config()
         cfg["auto_update"] = bool(on)
         save_config(cfg)
+        _sched_cache["time"] = 0.0
+
+
+def scheduler_cached():
+    # Asking the system costs a process start, so the answer is kept for 30 seconds.
+    now = time.time()
+    if now - _sched_cache["time"] > 30:
+        _sched_cache["value"] = scheduler_installed()
+        _sched_cache["time"] = now
+    return _sched_cache["value"]
+
+
+def log_line(msg):
+    """Keeps a small log in the data folder, so a scheduled update that failed can be checked."""
+    try:
+        os.makedirs(data_dir(), exist_ok=True)
+        path = os.path.join(data_dir(), "openshield.log")
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("%s  %s\n" % (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), msg))
+        if os.path.getsize(path) > 200_000:
+            with open(path, encoding="utf-8") as f:
+                tail = f.readlines()[-500:]
+            with open(path, "w", encoding="utf-8") as f:
+                f.writelines(tail)
+    except OSError:
+        pass
 
 
 # --------------------------------------------------------------------------- state
 
-def state():
+def state(with_scheduler=True):
     cfg = load_config()
     try:
         text = read_hosts()
@@ -512,16 +627,19 @@ def state():
         error = ""
     except OSError as e:
         enabled, count, error = False, 0, str(e)
+    # The switch shows what the system really has, not only what was saved.
+    auto = scheduler_cached() if with_scheduler else bool(cfg.get("auto_update"))
     return {
         "version": VERSION,
         "os": "Windows" if IS_WIN else ("macOS" if IS_MAC else "Linux"),
         "enabled": enabled,
         "rules": count,
         "last_update": cfg.get("last_update", 0),
+        "last_error": cfg.get("last_error", ""),
         "has_full_list": os.path.exists(os.path.join(data_dir(), "downloaded_hosts.txt")),
         "allow": sorted(cfg.get("allow", [])),
         "block": sorted(cfg.get("block", [])),
-        "auto_update": bool(cfg.get("auto_update")),
+        "auto_update": bool(auto),
         "lang": cfg.get("lang", ""),
         "hosts": hosts_path(),
         "admin": is_admin(),
@@ -624,6 +742,10 @@ class Server:
         threading.Thread(target=self._watchdog, daemon=True).start()
         self.httpd.serve_forever()
 
+    def stop(self):
+        if self.httpd is not None:
+            threading.Thread(target=self.httpd.shutdown, daemon=True).start()
+
     def _watchdog(self):
         # Close by itself after the browser tab is gone (protection stays active).
         while True:
@@ -708,21 +830,66 @@ def mac_alert(msg):
         pass
 
 
+def native_window_available():
+    try:
+        import webview  # noqa: F401  (pywebview: a real app window that uses the system's web engine)
+        return True
+    except Exception:
+        return False
+
+
+def show_native_window(url):
+    """Shows OpenShield in its own window, not in a browser tab. Blocks until the window is closed.
+    Returns False if no window could be created, so the caller can use the browser instead."""
+    if os.environ.get("OPENSHIELD_NO_WINDOW"):
+        return False
+    try:
+        import webview
+        webview.create_window(APP, url, width=540, height=820, min_size=(440, 640),
+                              background_color="#0B1220")
+        webview.start()
+        return True
+    except Exception as e:
+        log_line("native window not available: %s" % e)
+        return False
+
+
+def request_quit(port, token):
+    """Asks the elevated server to stop (protection stays on)."""
+    try:
+        req = urllib.request.Request("http://127.0.0.1:%d/api/quit" % port, data=b"{}", method="POST",
+                                     headers={"X-Token": token, "Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=5).read()
+    except Exception:
+        pass
+
+
 def start_window():
     port, token = free_port(), secrets.token_urlsafe(24)
     url = "http://127.0.0.1:%d/?t=%s" % (port, token)
     server_args = ["--server", "--port", str(port), "--token", token]
-    print("OpenShield %s - starting..." % VERSION)
 
     if is_admin():
-        threading.Thread(target=lambda: (wait_for_port(port, 20), open_browser(url)), daemon=True).start()
+        # Already administrator: run the server here, and show the window in this process.
+        srv = Server(port, token)
+        worker = threading.Thread(target=srv.run, daemon=True)
+        worker.start()
+        if not wait_for_port(port, 20):
+            print("OpenShield did not start.")
+            return
+        if show_native_window(url):
+            srv.stop()
+            return
+        open_browser(url)
         print("Window: " + url + "\nClose the browser tab or press Ctrl+C here to exit (protection stays on).")
         try:
-            Server(port, token).run()
+            while worker.is_alive():
+                worker.join(1)
         except KeyboardInterrupt:
-            pass
+            srv.stop()
         return
 
+    print("OpenShield %s - starting..." % VERSION)
     cmd = self_command() + server_args
     if IS_MAC:
         import shlex
@@ -735,7 +902,6 @@ def start_window():
             return
     elif IS_WIN:
         import ctypes
-        print("Windows will ask for permission to change the hosts file - choose Yes.")
         rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", cmd[0], subprocess.list2cmdline(cmd[1:]), None, 0)
         if rc <= 32:
             win_message("OpenShield needs administrator permission to change the hosts file.\n"
@@ -754,18 +920,22 @@ def start_window():
         else:
             sys.exit("Please run:  sudo " + " ".join(self_command()))
 
-    if wait_for_port(port, 120):
-        print("Window: " + url)
-        open_browser(url)
-        print("The OpenShield window is open in your browser. You can close this console.")
-        if IS_WIN and sys.stdout is not None:
-            time.sleep(3)
-    else:
+    if not wait_for_port(port, 120):
         print("OpenShield did not start (permission denied or blocked).")
         if IS_MAC:
             mac_alert("OpenShield did not start. Please try again.")
         if IS_WIN:
             win_message("OpenShield did not start. Please try again.")
+        return
+    # The window runs as the normal user; only the server above has administrator rights.
+    if show_native_window(url):
+        request_quit(port, token)
+        return
+    print("Window: " + url)
+    open_browser(url)
+    print("The OpenShield window is open in your browser. You can close this console.")
+    if IS_WIN and sys.stdout is not None:
+        time.sleep(3)
 
 
 # --------------------------------------------------------------------------- command line
@@ -811,7 +981,10 @@ def main():
             disable()
             print("Protection OFF - OpenShield entries removed from the hosts file.")
         elif c == "update":
-            n = update()
+            try:
+                n = update()
+            except Exception as e:
+                sys.exit("Update failed: %s  (details in %s)" % (e, os.path.join(data_dir(), "openshield.log")))
             print("Blocklist updated: %d domains%s." % (n, "" if is_enabled() else " (protection is OFF)"))
         elif c in ("allow", "block", "unallow", "unblock"):
             if not a.value:
@@ -822,7 +995,10 @@ def main():
         elif c == "autoupdate":
             if a.value not in ("on", "off"):
                 sys.exit("Use:  openshield autoupdate on   or   openshield autoupdate off")
-            set_auto_update(a.value == "on")
+            try:
+                set_auto_update(a.value == "on")
+            except RuntimeError as e:
+                sys.exit("Could not change the daily update: %s" % e)
             print("Daily automatic update: " + a.value)
 
 
@@ -913,6 +1089,7 @@ PAGE = r"""<!doctype html>
     <div class="muted" data-t="listInfo"></div>
     <button id="update" class="btn primary" data-t="update"></button>
     <label class="switch"><span data-t="auto"></span><input id="auto" type="checkbox"></label>
+    <div id="autoInfo" class="muted"></div>
   </section>
 
   <section class="card">
@@ -945,6 +1122,9 @@ const T = {
    rules:"Blocked domains", lastUpdate:"List updated", never:"never",
    listTitle:"Blocklist", listInfo:"Built-in list + Steven Black unified hosts (ads & malware, ~88,000 domains).",
    update:"Update blocklist now", auto:"Update automatically every day",
+   autoOn:"Scheduled daily at 13:17. If the computer was off then, it updates as soon as it is on again.",
+   autoOff:"Not scheduled. Turn the switch on to update automatically every day.",
+   autoLast:"Last automatic or manual update: ", autoErr:"Last update failed: ", autoNever:"No update has run yet.",
    custom:"Your own rules", allow:"Always allow", block:"Always block",
    allowed:"allowed", blocked:"blocked", noRules:"No custom rules yet.",
    tipsTitle:"Good to know",
@@ -959,6 +1139,9 @@ const T = {
    rules:"النطاقات المحظورة", lastUpdate:"آخر تحديث للقائمة", never:"أبدًا",
    listTitle:"قائمة الحظر", listInfo:"القائمة المدمجة + قائمة Steven Black الموحدة (إعلانات وبرمجيات ضارة، نحو 88,000 نطاق).",
    update:"تحديث قائمة الحظر الآن", auto:"التحديث تلقائيًا كل يوم",
+   autoOn:"مجدول كل يوم الساعة 13:17. إذا كان الجهاز مغلقًا في ذلك الوقت، يتم التحديث فور تشغيله.",
+   autoOff:"غير مجدول. فعّل المفتاح للتحديث تلقائيًا كل يوم.",
+   autoLast:"آخر تحديث تلقائي أو يدوي: ", autoErr:"فشل آخر تحديث: ", autoNever:"لم يتم أي تحديث بعد.",
    custom:"قواعدك الخاصة", allow:"السماح دائمًا", block:"الحظر دائمًا",
    allowed:"مسموح", blocked:"محظور", noRules:"لا توجد قواعد خاصة بعد.",
    tipsTitle:"معلومات مفيدة",
@@ -973,6 +1156,9 @@ const T = {
    rules:"已拦截域名", lastUpdate:"列表更新时间", never:"从未",
    listTitle:"拦截列表", listInfo:"内置列表 + Steven Black 统一 hosts（广告和恶意软件，约 88,000 个域名）。",
    update:"立即更新拦截列表", auto:"每天自动更新",
+   autoOn:"已设定每天 13:17 运行。如果当时电脑关机，开机后会立即补做更新。",
+   autoOff:"未设定。打开开关即可每天自动更新。",
+   autoLast:"最近一次自动或手动更新：", autoErr:"最近一次更新失败：", autoNever:"还没有进行过更新。",
    custom:"自定义规则", allow:"始终放行", block:"始终拦截",
    allowed:"放行", blocked:"拦截", noRules:"还没有自定义规则。",
    tipsTitle:"小贴士",
@@ -1018,6 +1204,10 @@ function render() {
   $("rules").textContent = fmt(S.rules);
   $("updated").textContent = S.last_update ? new Date(S.last_update * 1000).toLocaleDateString(lang === "ar" ? "ar-EG" : lang) : t.never;
   $("auto").checked = S.auto_update;
+  const ai = $("autoInfo");
+  ai.textContent = S.auto_update ? t.autoOn : t.autoOff;
+  if (S.last_error) { ai.textContent += " " + t.autoErr + S.last_error; ai.style.color = "var(--danger)"; }
+  else { ai.style.color = ""; ai.textContent += " " + (S.last_update ? t.autoLast + new Date(S.last_update * 1000).toLocaleString(lang === "ar" ? "ar-EG" : lang) : t.autoNever); }
   ["update","allow","block","auto"].forEach(id => $(id).disabled = busy || dead);
   $("ver").textContent = `OpenShield ${S.version} · ${S.os} · MIT License`;
   const w = $("warn");

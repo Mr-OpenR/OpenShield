@@ -57,7 +57,7 @@ You only need to do this the first time.
 
 1. Open **OpenShield**. macOS asks: *"OpenShield needs your password to change the hosts file"* → enter your Mac
    password → **OK**.
-2. The OpenShield window opens **in your web browser** (a private page on your Mac, `http://127.0.0.1:…`).
+2. The OpenShield window opens **as its own app window**, not in a browser tab. It talks only to your Mac (`127.0.0.1`).
 3. Click the big **OFF** button → it turns green **ON**.
 4. **Restart your browser** (Cmd+Q, then open it again).
 
