@@ -52,25 +52,65 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Build OpenShield.exe
+      - name: Build OpenShield-Windows-Setup.exe
         working-directory: desktop
         shell: pwsh
         run: |
-          python -m pip install -r requirements-build.txt
+          $ErrorActionPreference = "Stop"
+          $version = (Get-Content ..\VERSION).Trim()
           Copy-Item ..\android\app\src\main\assets\blocklist_builtin.txt . -Force
-          pyinstaller --onefile --name OpenShield --icon openshield.ico `
-            --add-data "blocklist_builtin.txt;." --add-data "icon256.png;." `
-            --collect-data certifi openshield.py
-          .\dist\OpenShield.exe version
-          New-Item -ItemType Directory -Force ..\dist | Out-Null
-          Copy-Item dist\OpenShield.exe ..\dist\OpenShield-Windows.exe
+          # Official embeddable Python from python.org (python.exe / pythonw.exe are signed by the PSF)
+          $py = "3.12.8"
+          Invoke-WebRequest "https://www.python.org/ftp/python/$py/python-$py-embed-amd64.zip" -OutFile py.zip
+          Expand-Archive py.zip -DestinationPath windows\build\python -Force
+          foreach ($exe in "python.exe", "pythonw.exe") {
+            $sig = Get-AuthenticodeSignature "windows\build\python\$exe"
+            Write-Host "$exe signature: $($sig.Status) - $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne "Valid") { throw "$exe is not validly signed" }
+          }
+          # Smoke test on a sample hosts file
+          $py = "windows\build\python\python.exe"
+          & $py openshield.py version
+          Set-Content -Path test-hosts -Value "127.0.0.1 localhost"
+          $env:OPENSHIELD_HOSTS = "$PWD\test-hosts"; $env:OPENSHIELD_DATA = "$PWD\test-data"
+          & $py openshield.py enable
+          if (-not (Select-String -Path test-hosts -Pattern "OpenShield START" -Quiet)) { throw "enable failed" }
+          if (Select-String -Path test-hosts -Pattern "telemetry.microsoft.com" -Quiet) { throw "Microsoft domains must not be blocked on Windows" }
+          & $py openshield.py disable
+          if (Select-String -Path test-hosts -Pattern "OpenShield START" -Quiet) { throw "disable failed" }
+          Remove-Item Env:OPENSHIELD_HOSTS, Env:OPENSHIELD_DATA
+          # Build the installer
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $env:OPENSHIELD_VERSION = $version
+          & $iscc /Qp windows\openshield.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+      - name: Test install and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Start-Process dist\OpenShield-Windows-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon" -Wait
+          $app = "$env:ProgramFiles\OpenShield"
+          & "$app\python\python.exe" "$app\openshield.py" version
+          & "$app\openshield.cmd" status
+          Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path "$app\openshield.py"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$app\openshield.py") { throw "uninstall failed" }
+      - name: Microsoft Defender scan
+        shell: pwsh
+        run: |
+          $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          if (-not (Test-Path $mp)) { Write-Host "Defender not available on this runner"; exit 0 }
+          & $mp -SignatureUpdate | Out-Host
+          & $mp -Scan -ScanType 3 -File "$PWD\dist\OpenShield-Windows-Setup.exe" -DisableRemediation | Out-Host
+          $code = $LASTEXITCODE
+          Write-Host "Defender exit code: $code (0 = no threats, 2 = threat found)"
+          if ($code -eq 2) { throw "Microsoft Defender reported a threat" }
+          exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/OpenShield-Windows.exe
+          path: dist/OpenShield-Windows-Setup.exe
 
   linux:
     name: Linux

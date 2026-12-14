@@ -34,7 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 APP = "OpenShield"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 IS_WIN = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
 LIST_URL = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
@@ -44,6 +44,16 @@ BLOCK_RE = re.compile(re.escape(MARK_START) + r".*?" + re.escape(MARK_END) + r"\
 IGNORED = {"localhost", "localhost.localdomain", "local", "broadcasthost", "ip6-localhost",
            "ip6-loopback", "ip6-localnet", "ip6-mcastprefix", "ip6-allnodes", "ip6-allrouters",
            "ip6-allhosts", "0.0.0.0"}
+# Windows Defender treats a hosts file that blocks Microsoft's own services as
+# "SettingsModifier:Win32/HostsFileHijack", so on Windows these are never written.
+MICROSOFT_SUFFIXES = (
+    "microsoft.com", "microsoftonline.com", "windows.com", "windows.net", "windowsupdate.com",
+    "live.com", "live.net", "msn.com", "bing.com", "bing.net", "msedge.net", "azure.com", "azure.net",
+    "azureedge.net", "office.com", "office.net", "office365.com", "officeapps.live.com", "skype.com",
+    "xbox.com", "xboxlive.com", "outlook.com", "onedrive.com", "sharepoint.com", "visualstudio.com",
+    "msftncsi.com", "msftconnecttest.com", "linkedin.com", "clarity.ms", "microsoftstore.com",
+    "s-microsoft.com", "aka.ms", "msecnd.net", "trafficmanager.net", "applicationinsights.io",
+)
 DOMAIN_RE = re.compile(r"^[a-z0-9_]([a-z0-9_-]{0,62}\.)+[a-z0-9_-]{1,63}$")
 LOCK = threading.RLock()
 
@@ -191,6 +201,10 @@ def download_list():
     return len(domains)
 
 
+def is_microsoft(d):
+    return any(d == s or d.endswith("." + s) for s in MICROSOFT_SUFFIXES)
+
+
 def collect_domains(cfg):
     domains = set()
     builtin = resource("blocklist_builtin.txt")
@@ -201,6 +215,8 @@ def collect_domains(cfg):
     if os.path.exists(cached):
         with open(cached, encoding="utf-8", errors="replace") as f:
             domains |= parse_list(f.read())
+    if IS_WIN:
+        domains = {d for d in domains if not is_microsoft(d)}
     domains |= {d for d in (normalize(x) for x in cfg.get("block", [])) if d}
     allow = {d for d in (normalize(x) for x in cfg.get("allow", [])) if d}
     if allow:
@@ -361,6 +377,11 @@ MAC_DAEMON = "/Library/LaunchDaemons/com.openshield.update.plist"
 
 def install_stable_copy():
     """Copies the program to a fixed place so the daily update keeps working if the download is moved."""
+    if IS_WIN and not getattr(sys, "frozen", False):
+        here = os.path.dirname(os.path.abspath(__file__))
+        bundled = os.path.join(here, "python", "pythonw.exe")
+        if os.path.exists(bundled):  # installed by OpenShield-Windows-Setup.exe
+            return [bundled, os.path.abspath(__file__)]
     if IS_WIN:
         dst_dir = data_dir()
         os.makedirs(dst_dir, exist_ok=True)
@@ -662,6 +683,23 @@ def open_browser(url):
         print("Open this address in your browser:\n  " + url)
 
 
+def win_message(msg, wait=True):
+    """Show a message on Windows: in the console if there is one, else as a message box."""
+    if sys.stdout is not None and sys.stdin is not None and sys.stdin.isatty():
+        print(msg)
+        if wait:
+            try:
+                input("Press Enter to close.")
+            except Exception:
+                pass
+        return
+    try:
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None, msg, "OpenShield", 0x40)
+    except Exception:
+        pass
+
+
 def mac_alert(msg):
     try:
         subprocess.run(["osascript", "-e", 'display alert "OpenShield" message "%s"' % msg.replace('"', "'")],
@@ -700,7 +738,8 @@ def start_window():
         print("Windows will ask for permission to change the hosts file - choose Yes.")
         rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", cmd[0], subprocess.list2cmdline(cmd[1:]), None, 0)
         if rc <= 32:
-            input("Permission was not given. Press Enter to close.")
+            win_message("OpenShield needs administrator permission to change the hosts file.\n"
+                        "Please open it again and choose Yes.")
             return
     else:
         gui = os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
@@ -719,14 +758,14 @@ def start_window():
         print("Window: " + url)
         open_browser(url)
         print("The OpenShield window is open in your browser. You can close this console.")
-        if IS_WIN:
-            time.sleep(4)
+        if IS_WIN and sys.stdout is not None:
+            time.sleep(3)
     else:
         print("OpenShield did not start (permission denied or blocked).")
         if IS_MAC:
             mac_alert("OpenShield did not start. Please try again.")
         if IS_WIN:
-            input("Press Enter to close.")
+            win_message("OpenShield did not start. Please try again.")
 
 
 # --------------------------------------------------------------------------- command line
