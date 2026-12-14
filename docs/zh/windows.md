@@ -19,8 +19,8 @@
 
 ## 1. 下载
 
-下载 **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Windows-Setup.exe)**
-（或从 [Releases 发布页面](https://github.com/Mr-OpenR/OpenShield/releases/latest) 下载）。
+下载 **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+（或从 [Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest) 下载）。
 
 > 从 1.0 / 1.1 版（`Stillgate-Windows.exe`）升级？删除旧文件，安装这个即可，设置会保留。
 

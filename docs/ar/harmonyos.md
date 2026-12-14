@@ -23,7 +23,7 @@
 
 افتح هذا الرابط في **متصفح هواوي** (أو أي متصفح):
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
 
 ### 2. السماح بالتثبيت
 

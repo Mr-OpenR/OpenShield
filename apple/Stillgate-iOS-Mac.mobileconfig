@@ -36,7 +36,7 @@
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Stillgate: free ad blocker for iPhone, iPad and Mac. Blocks ads and trackers system-wide using AdGuard DNS over HTTPS. Remove it any time in Settings &gt; General &gt; VPN &amp; Device Management. MIT License - github.com/Mr-OpenR/OpenShield</string>
+	<string>Stillgate: free ad blocker for iPhone, iPad and Mac. Blocks ads and trackers system-wide using AdGuard DNS over HTTPS. Remove it any time in Settings &gt; General &gt; VPN &amp; Device Management. MIT License - github.com/Mr-OpenR/Stillgate</string>
 	<key>PayloadDisplayName</key>
 	<string>Stillgate Ad Blocker</string>
 	<key>PayloadIdentifier</key>

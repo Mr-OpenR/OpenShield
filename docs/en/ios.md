@@ -20,7 +20,7 @@ domains, so ads cannot load. This uses a feature built into iOS, so nothing need
 
 On your iPhone, open this link in **Safari** (Chrome and other browsers cannot install profiles):
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
 
 Safari asks *"This website is trying to download a configuration profile. Do you want to allow this?"* → tap **Allow**.
 You will see *"Profile Downloaded"* → tap **Close**.

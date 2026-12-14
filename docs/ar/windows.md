@@ -21,8 +21,8 @@
 
 ## 1. التنزيل
 
-نزّل **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Windows-Setup.exe)**
-(أو من [صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest)).
+نزّل **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+(أو من [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest)).
 
 > تقوم بالترقية من الإصدار 1.0 / 1.1 (`Stillgate-Windows.exe`)؟ احذف الملف القديم وثبّت هذا. تبقى إعداداتك محفوظة.
 

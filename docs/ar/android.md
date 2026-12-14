@@ -13,9 +13,9 @@
 
 افتح هذا الرابط على هاتفك في Chrome (أو أي متصفح):
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
 
-أو ادخل إلى [صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest) واضغط على
+أو ادخل إلى [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest) واضغط على
 `Stillgate-Android.apk`. إذا ظهر تحذير *«هذا النوع من الملفات قد يضر جهازك»* فاضغط **تنزيل على أي حال**.
 التطبيق مفتوح المصدر، وهذا التحذير يظهر لكل تطبيق لا يأتي من متجر Play.
 

@@ -25,14 +25,14 @@ The same app as for phones (`Stillgate-Android.apk`) works on **Android TV**, **
 1. Install **Downloader** (by AFTVnews) from the Google Play Store / Amazon Appstore on your TV.
 2. Open it and type this address in the URL box:
 
-   `https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk`
+   `https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk`
 
 3. Select **Go**. When the download finishes select **Install**, then **Open**.
 
 ### Way B: USB stick
 
 1. On a computer, download `Stillgate-Android.apk` from the
-   [Releases page](https://github.com/Mr-OpenR/OpenShield/releases/latest) and copy it to a USB stick.
+   [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest) and copy it to a USB stick.
 2. Plug the stick into the TV, open a file manager (e.g. **File Commander**, **X-plore**, **FX File Explorer**)
    and open the APK → **Install**.
 

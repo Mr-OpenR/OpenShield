@@ -21,7 +21,7 @@ Stillgate **不需要** 谷歌服务，所以在没有 GMS 的华为手机上也
 
 用 **华为浏览器**（或任意浏览器）打开：
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
 
 > 如果 GitHub 打不开，可以在电脑上下载后通过数据线或华为分享传到手机。
 

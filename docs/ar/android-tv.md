@@ -26,14 +26,14 @@
 1. ثبّت **Downloader** (من AFTVnews) من متجر Google Play أو Amazon Appstore على التلفاز.
 2. افتحه واكتب هذا العنوان في خانة URL:
 
-   `https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Android.apk`
+   `https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk`
 
 3. اختر **Go**. عند انتهاء التنزيل اختر **تثبيت** ثم **فتح**.
 
 ### الطريقة ب: ذاكرة USB
 
 1. على الكمبيوتر، نزّل `Stillgate-Android.apk` من
-   [صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest) وانسخه إلى ذاكرة USB.
+   [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest) وانسخه إلى ذاكرة USB.
 2. صِل الذاكرة بالتلفاز، وافتح مدير ملفات (مثل **File Commander** أو **X-plore** أو **FX File Explorer**)
    وافتح ملف APK ← **تثبيت**.
 

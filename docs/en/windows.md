@@ -19,8 +19,8 @@ so there is **no slowdown**. Your own hosts entries are kept, and turning Stillg
 
 ## 1. Download
 
-Download **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Windows-Setup.exe)**
-(or from the [Releases page](https://github.com/Mr-OpenR/OpenShield/releases/latest)).
+Download **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+(or from the [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest)).
 
 > Upgrading from version 1.0 / 1.1 (`Stillgate-Windows.exe`)? Just delete the old file and install this one.
 > Your settings are kept.

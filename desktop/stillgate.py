@@ -37,7 +37,7 @@ APP = "Stillgate"
 VERSION = "2.0.0"
 IS_WIN = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
-LIST_URL = "https://raw.githubusercontent.com/Mr-OpenR/OpenShield/main/lists/stillgate-hosts.txt"
+LIST_URL = "https://raw.githubusercontent.com/Mr-OpenR/Stillgate/main/lists/stillgate-hosts.txt"
 MARK_START = "# >>> Stillgate START - managed automatically, do not edit inside this block >>>"
 MARK_END = "# <<< Stillgate END <<<"
 # Blocks written by the earlier name (OpenShield 1.x) are recognised, so an upgrade removes them.

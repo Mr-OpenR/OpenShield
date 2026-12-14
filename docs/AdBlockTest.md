@@ -10,9 +10,9 @@ Thank you to all of them. Stillgate does not copy AdBlockTest's code: the releas
 
 ## Latest release
 
-- Screenshot without Stillgate: [AdBlockTest-without-Stillgate.png](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/AdBlockTest-without-Stillgate.png)
-- Screenshot with Stillgate on: [AdBlockTest-with-Stillgate.png](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/AdBlockTest-with-Stillgate.png)
-- Full text of both runs: [AdBlockTest-results.md](https://github.com/Mr-OpenR/OpenShield/releases/latest/download/AdBlockTest-results.md)
+- Screenshot without Stillgate: [AdBlockTest-without-Stillgate.png](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/AdBlockTest-without-Stillgate.png)
+- Screenshot with Stillgate on: [AdBlockTest-with-Stillgate.png](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/AdBlockTest-with-Stillgate.png)
+- Full text of both runs: [AdBlockTest-results.md](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/AdBlockTest-results.md)
 
 The test runs in GitHub Actions (job "AdBlockTest") as part of every release, on Linux with headless Chromium.
 Stillgate's hosts list is written to the system hosts file for the "with Stillgate" run. Results depend on the

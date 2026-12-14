@@ -17,14 +17,14 @@ deepin、统信 UOS、openKylin 等发行版（64 位 x86）。免费，MIT 许�
 
 ```bash
 cd ~/Downloads
-wget https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
+wget https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
 tar -xzf Stillgate-Linux-x86_64.tar.gz
 cd Stillgate-Linux-x86_64
 sudo ./install.sh
 ```
 
 （没有 `wget`？用 `curl -LO` 加同一个链接，或者用浏览器从
-[Releases 发布页面](https://github.com/Mr-OpenR/OpenShield/releases/latest) 下载。）
+[Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest) 下载。）
 中文系统中下载目录可能叫 `~/下载`。
 
 安装程序会：

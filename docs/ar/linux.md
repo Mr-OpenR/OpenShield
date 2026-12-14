@@ -21,7 +21,7 @@
 
 ```bash
 cd ~/Downloads
-wget https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
+wget https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
 tar -xzf Stillgate-Linux-x86_64.tar.gz
 cd Stillgate-Linux-x86_64
 sudo ./install.sh
@@ -30,7 +30,7 @@ sudo ./install.sh
 </div>
 
 (لا يوجد `wget`؟ استخدم `curl -LO` مع نفس الرابط، أو نزّل الملف من
-[صفحة الإصدارات](https://github.com/Mr-OpenR/OpenShield/releases/latest) بالمتصفح).
+[صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest) بالمتصفح).
 
 يقوم المثبّت بوضع:
 - البرنامج في `/usr/local/bin/stillgate`

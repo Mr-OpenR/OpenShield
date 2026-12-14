@@ -17,7 +17,7 @@
 
 在 iPhone 上用 **Safari** 打开以下链接（Chrome 等其他浏览器无法安装描述文件）：
 
-**https://github.com/Mr-OpenR/OpenShield/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
 
 Safari 提示 *“此网站正尝试下载一个配置描述文件。你要允许吗？”* → 点击 **允许**。
 看到 *“已下载描述文件”* → 点击 **关闭**。

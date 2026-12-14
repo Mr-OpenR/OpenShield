@@ -28,7 +28,7 @@ import java.util.Set;
 final class Blocklist {
     /** Stillgate's blocklist: compiled only from MIT-licensed sources (see lists/ in the repository). */
     static final String DOWNLOAD_URL =
-            "https://raw.githubusercontent.com/Mr-OpenR/OpenShield/main/lists/stillgate-hosts.txt";
+            "https://raw.githubusercontent.com/Mr-OpenR/Stillgate/main/lists/stillgate-hosts.txt";
 
     private static final String DOWNLOADED_FILE = "hosts_downloaded.txt";
     private static final String BUILTIN_ASSET = "blocklist_builtin.txt";
