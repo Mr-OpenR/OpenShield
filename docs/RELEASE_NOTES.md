@@ -1,4 +1,8 @@
-## OpenShield 1.1.0
+## OpenShield 1.1.1
+
+**Windows:** new installer that runs on the official signed Python and never blocks Microsoft domains — fixes Microsoft Defender warnings. · **ويندوز:** مثبّت جديد يعمل على بايثون الرسمي الموقّع ولا يحظر نطاقات مايكروسوفت — يحل تحذيرات Microsoft Defender. · **Windows：** 新安装程序基于官方签名 Python，且不拦截微软域名 —— 解决 Microsoft Defender 误报。
+
+### Earlier in 1.1.0
 
 **New:** Mac app (Apple Silicon + Intel) and iPhone/iPad ad-blocking profile · جديد: تطبيق Mac وملف تعريف لـ iPhone/iPad · 新增：Mac 应用和 iPhone/iPad 描述文件
 
@@ -10,7 +14,7 @@ Free, open-source ad blocker — MIT License · مانع إعلانات مجان
 | 📺 Android TV / Google TV / Fire TV | `OpenShield-Android.apk` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/android-tv.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/android-tv.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/android-tv.md) |
 | 🟥 Huawei HarmonyOS 2–4 / NEXT | `OpenShield-Android.apk` (NEXT: no-install method) | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/harmonyos.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/harmonyos.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/harmonyos.md) |
 | 🍎 iPhone / iPad (iOS 14+) | `OpenShield-iOS-Mac.mobileconfig` (Safari) | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/ios.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/ios.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/ios.md) |
-| 🪟 Windows 10/11 | `OpenShield-Windows.exe` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/windows.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/windows.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/windows.md) |
+| 🪟 Windows 10/11 | `OpenShield-Windows-Setup.exe` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/windows.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/windows.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/windows.md) |
 | 💻 Mac (macOS 11+) | `OpenShield-macOS-AppleSilicon.zip` · `OpenShield-macOS-Intel.zip` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/macos.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/macos.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/macos.md) |
 | 🐧 Linux x86_64 | `OpenShield-Linux-x86_64.tar.gz` | [EN](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/en/linux.md) · [AR](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/ar/linux.md) · [中文](https://github.com/Mr-OpenR/OpenShield/blob/main/docs/zh/linux.md) |
 
