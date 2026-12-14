@@ -84,7 +84,7 @@ jobs:
           # Smoke test on a sample hosts file
           $py = "windows\build\python\python.exe"
           & $py openshield.py version
-          & $py -c "import webview; print('pywebview', webview.__version__)"
+          & $py -c "import webview; print('pywebview import ok')"
           Set-Content -Path test-hosts -Value "127.0.0.1 localhost"
           $env:OPENSHIELD_HOSTS = "$PWD\test-hosts"; $env:OPENSHIELD_DATA = "$PWD\test-data"
           & $py openshield.py enable
@@ -92,6 +92,16 @@ jobs:
           if (Select-String -Path test-hosts -Pattern "telemetry.microsoft.com" -Quiet) { throw "Microsoft domains must not be blocked on Windows" }
           & $py openshield.py disable
           if (Select-String -Path test-hosts -Pattern "OpenShield START" -Quiet) { throw "disable failed" }
+          # Daily update: create the real Windows scheduled task, check that Windows accepts it and reports it
+          & $py openshield.py autoupdate on
+          if ($LASTEXITCODE -ne 0) { throw "autoupdate on failed" }
+          if (-not (Select-String -Path "$env:OPENSHIELD_DATA\config.json" -Pattern '"auto_update": true' -Quiet)) { throw "autoupdate not saved" }
+          schtasks /Query /TN "OpenShield Daily Update" | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "Windows did not create the daily task" }
+          & $py openshield.py status | Out-Host
+          & $py openshield.py autoupdate off
+          schtasks /Query /TN "OpenShield Daily Update" 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "daily task was not removed" }
           Remove-Item Env:OPENSHIELD_HOSTS, Env:OPENSHIELD_DATA
           # Build the installer
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
