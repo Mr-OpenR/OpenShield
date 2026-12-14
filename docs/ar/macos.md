@@ -118,7 +118,7 @@ sudo $OS autoupdate on
 
 ## الطريقة ب — ملف تعريف DNS (بدون تطبيق)
 
-1. نزّل **[Stillgate-2.0.0-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest)**.
+1. نزّل **[Stillgate-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig)**.
 2. انقر نقرًا مزدوجًا على الملف. يقول macOS: *«تثبيت ملف التعريف — راجع ملف التعريف في إعدادات النظام»*.
 3. افتح **إعدادات النظام ← عام ← إدارة الجهاز** (macOS 13+) أو **تفضيلات النظام ← ملفات التعريف** (macOS 11–12).
 4. انقر نقرًا مزدوجًا على **Stillgate Ad Blocker** ← **تثبيت…** ← أدخل كلمة المرور.

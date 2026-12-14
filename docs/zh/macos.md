@@ -107,7 +107,7 @@ Firefox：*设置 → 隐私与安全 → 基于 HTTPS 的 DNS → 关闭*。如
 
 ## 方式 B — DNS 描述文件（无需应用）
 
-1. 下载 **[Stillgate-2.0.0-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest)**。
+1. 下载 **[Stillgate-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig)**。
 2. 双击该文件。macOS 提示 *“描述文件安装 —— 请在系统设置中查看描述文件”*。
 3. 打开 **系统设置 → 通用 → 设备管理**（macOS 13+）或 **系统偏好设置 → 描述文件**（macOS 11–12）。
 4. 双击 **Stillgate Ad Blocker** → **安装…** → 输入密码。

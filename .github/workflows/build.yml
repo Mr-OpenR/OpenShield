@@ -292,7 +292,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Add iPhone / iPad / Mac profile
-        run: cp apple/Stillgate-iOS-Mac.mobileconfig "dist/Stillgate-$V-iOS-Mac.mobileconfig"
+        run: cp apple/Stillgate-iOS-Mac.mobileconfig "dist/Stillgate-$V-iOS-Mac.mobileconfig" && cp apple/Stillgate-iOS-Mac.mobileconfig dist/Stillgate-iOS-Mac.mobileconfig
       - name: AdBlockTest results (screenshots and text)
         continue-on-error: true
         uses: actions/download-artifact@v5

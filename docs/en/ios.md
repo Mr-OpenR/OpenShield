@@ -18,43 +18,50 @@ domains, so ads cannot load. This uses a feature built into iOS, so nothing need
 
 ## 1. Download the profile (use Safari)
 
-On your iPhone, open this link in **Safari** (Chrome and other browsers cannot install profiles):
+1. On the iPhone, open **Safari** (Chrome and other browsers cannot install profiles).
+2. Open this address: **https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
+3. Tap **Allow** when Safari asks *"This website is trying to download a configuration profile."*
+4. Tap **Close** on *"Profile Downloaded"*.
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest
+## 2. Install the profile
 
-Safari asks *"This website is trying to download a configuration profile. Do you want to allow this?"* → tap **Allow**.
-You will see *"Profile Downloaded"* → tap **Close**.
-
-## 2. Install it
-
-1. Open **Settings**. At the top you see **Profile Downloaded** — tap it.
-   (If not: **Settings → General → VPN & Device Management → Stillgate Ad Blocker**.)
-2. Tap **Install** (top right) and enter your iPhone **passcode**.
-3. A warning says the profile is *"Not Verified"* — this only means it is not signed by a company. Tap **Install** again.
+1. Open **Settings → General → VPN & Device Management**. The line **Stillgate Ad Blocker** appears under *Configuration Profile*. Tap it.
+2. Tap **Install** (top right) and enter your iPhone passcode.
+3. The profile shows **Signed by: Not Signed**. This is expected: the profile is open source and not signed with a paid Apple certificate. Tap **Install** again.
 4. Tap **Done**.
 
-## 3. Check that it is on
+## 3. Check that it is active
 
-**Settings → General → VPN & Device Management → DNS** must show **Stillgate DNS (AdGuard ad blocking)**
-as selected (a check mark ✓). If you have more than one DNS entry, tap Stillgate to select it.
+Go back to **Settings → General → VPN & Device Management** and check the three lines:
 
-Done. Close and reopen your apps and Safari. Ads in apps, games and websites are now blocked on Wi-Fi and mobile data.
+| Line | What you should see | Meaning |
+|---|---|---|
+| **VPN** | *Not Connected* | Normal. This profile uses DNS, not a VPN. |
+| **DNS** | *Stillgate DNS (AdGuard ad blocking)* | The profile is active. |
+| **Configuration Profile** | *Stillgate Ad Blocker* | The profile is installed. |
 
-## 4. Problems
+Then test it:
 
-**A website or app does not work**
-The profile cannot allow single domains. Turn it off temporarily: **Settings → General → VPN & Device Management →
-DNS → Automatic**, use the app, then select Stillgate again.
+1. Close Safari and all apps (swipe them away), then open Safari again.
+2. Open a news website with ads and check that the ad boxes are gone or empty.
+3. Optional: open the AdBlockTest page (<https://adblock.turtlecute.org/>). Ads should be reported as blocked.
+
+## 4. Troubleshooting
+
+**The DNS line is missing or says something other than Stillgate**
+Remove the profile (section 5), restart the iPhone, then install the profile again from section 1.
 
 **Ads still show**
-- Close the app completely (swipe it away) and open it again.
-- If you use a **VPN app**, it may replace the DNS setting while it is connected.
-- Turn off **iCloud Private Relay** if it is on (**Settings → [your name] → iCloud → Private Relay**): it uses its own DNS in Safari.
-- YouTube video ads and sponsored posts in social apps come from the same servers as the content and cannot be
-  blocked by any DNS blocker.
+- Close the app completely and open it again.
+- Turn off **iCloud Private Relay** if it is on (**Settings → [your name] → iCloud → Private Relay**). It uses its own DNS in Safari.
+- If a **VPN app** is connected, turn it off. A VPN can replace the DNS setting.
+- YouTube video ads and sponsored posts come from the same servers as the content, so no DNS blocker can remove them.
+
+**A website or app does not work**
+Turn the profile off for a moment: **Settings → General → VPN & Device Management → Stillgate Ad Blocker → Remove Profile**. Then install it again from section 1 when you want ad blocking back.
 
 **Public Wi-Fi login page does not appear (hotel, airport)**
-Set DNS to **Automatic** for a moment, log in, then select Stillgate again.
+Remove the profile, log in to the Wi-Fi, then install it again.
 
 **Mainland China**
 AdGuard DNS may be slow or blocked in mainland China. If websites load slowly, remove the profile.

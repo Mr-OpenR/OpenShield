@@ -22,7 +22,7 @@
 
 على الآيفون، افتح هذا الرابط في **Safari** (لا يمكن لـ Chrome والمتصفحات الأخرى تثبيت ملفات التعريف):
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest
+**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig**
 
 يسأل Safari: *«يحاول هذا الموقع تنزيل ملف تعريف تكوين. هل تريد السماح بذلك؟»* ← اضغط **سماح**.
 ستظهر *«تم تنزيل ملف التعريف»* ← اضغط **إغلاق**.
