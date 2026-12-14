@@ -78,9 +78,9 @@ jobs:
           if ($pthLines -notcontains 'Lib\site-packages') { $pthLines += 'Lib\site-packages' }
           Set-Content -Path $pth.FullName -Value $pthLines
           New-Item -ItemType Directory -Force windows\build\python\Lib\site-packages | Out-Null
-          python -m pip install --target windows\build\python\Lib\site-packages --platform win_amd64 `
-            --python-version 3.12 --implementation cp --only-binary=:all: --upgrade "pywebview>=5,<7"
-          if ($LASTEXITCODE -ne 0) { throw "pywebview could not be downloaded" }
+          # The runner is Windows x64 with Python 3.12, the same as the embedded Python.
+          python -m pip install --target windows\build\python\Lib\site-packages --upgrade "pywebview>=5,<7"
+          if ($LASTEXITCODE -ne 0) { throw "pywebview could not be installed" }
           # Smoke test on a sample hosts file
           $py = "windows\build\python\python.exe"
           & $py openshield.py version
