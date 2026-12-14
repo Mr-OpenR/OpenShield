@@ -19,7 +19,7 @@ so there is **no slowdown**. Your own hosts entries are kept, and turning Stillg
 
 ## 1. Download
 
-Download **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+Download **[Stillgate-2.0.0-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest)**
 (or from the [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest)).
 
 > Upgrading from version 1.0 / 1.1 (`Stillgate-Windows.exe`)? Just delete the old file and install this one.
@@ -27,7 +27,7 @@ Download **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/r
 
 ## 2. Install
 
-1. Double-click **Stillgate-Windows-Setup.exe**.
+1. Double-click **Stillgate-2.0.0-Windows-Setup.exe**.
 2. If **"Windows protected your PC" (SmartScreen)** appears, click **More info → Run anyway**.
    (It appears for new programs that are not signed with a paid company certificate.)
 3. **"Do you want to allow this app to make changes to your device?"** → **Yes**.
@@ -91,12 +91,12 @@ stillgate autoupdate on
 2. If it is about Stillgate, choose **Actions → Allow on device**, then open Stillgate again.
 3. Please report the false alarm to Microsoft so it is fixed for everyone:
    **https://www.microsoft.com/en-us/wdsi/filesubmission** → *Software developer* or *Home customer* → upload
-   `Stillgate-Windows-Setup.exe` → choose *Incorrectly detected as malware*.
+   `Stillgate-2.0.0-Windows-Setup.exe` → choose *Incorrectly detected as malware*.
 4. Other antivirus programs (Avast, Kaspersky, Norton…) may have a "hosts file protection" option — allow Stillgate
    or turn that option off.
 
 You can check that your download is the original file: compare
-`Get-FileHash .\Stillgate-Windows-Setup.exe` with `SHA256SUMS.txt` on the Releases page.
+`Get-FileHash .\Stillgate-2.0.0-Windows-Setup.exe` with `SHA256SUMS.txt` on the Releases page.
 The installer is built automatically by GitHub from the public source code, and each build is scanned with
 Microsoft Defender before it is published.
 

@@ -4,7 +4,7 @@
 
 **[English](../en/android-tv.md) · [العربية](android-tv.md) · [中文](../zh/android-tv.md)**
 
-نفس تطبيق الهاتف (`Stillgate-Android.apk`) يعمل على **Android TV** و **Google TV**
+نفس تطبيق الهاتف (`Stillgate-2.0.0-Android.apk`) يعمل على **Android TV** و **Google TV**
 و **Chromecast مع Google TV** و **NVIDIA Shield** و **Xiaomi Mi Box / Mi TV Stick** و **Amazon Fire TV**
 (نظام Fire OS مبني على أندرويد) وصناديق التلفاز. له لافتة على الشاشة الرئيسية للتلفاز ويعمل بالكامل بجهاز التحكم.
 
@@ -26,13 +26,13 @@
 1. ثبّت **Downloader** (من AFTVnews) من متجر Google Play أو Amazon Appstore على التلفاز.
 2. افتحه واكتب هذا العنوان في خانة URL:
 
-   `https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk`
+   `https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 3. اختر **Go**. عند انتهاء التنزيل اختر **تثبيت** ثم **فتح**.
 
 ### الطريقة ب: ذاكرة USB
 
-1. على الكمبيوتر، نزّل `Stillgate-Android.apk` من
+1. على الكمبيوتر، نزّل `Stillgate-2.0.0-Android.apk` من
    [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest) وانسخه إلى ذاكرة USB.
 2. صِل الذاكرة بالتلفاز، وافتح مدير ملفات (مثل **File Commander** أو **X-plore** أو **FX File Explorer**)
    وافتح ملف APK ← **تثبيت**.

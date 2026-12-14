@@ -19,14 +19,14 @@
 
 ## 1. 下载
 
-下载 **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+下载 **[Stillgate-2.0.0-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest)**
 （或从 [Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest) 下载）。
 
 > 从 1.0 / 1.1 版（`Stillgate-Windows.exe`）升级？删除旧文件，安装这个即可，设置会保留。
 
 ## 2. 安装
 
-1. 双击 **Stillgate-Windows-Setup.exe**。
+1. 双击 **Stillgate-2.0.0-Windows-Setup.exe**。
 2. 如果出现 **“Windows 已保护你的电脑”（SmartScreen）**，点击 **更多信息 → 仍要运行**。
    （没有付费公司证书签名的新程序都会出现此提示。）
 3. **“你要允许此应用对你的设备进行更改吗？”** → **是**。
@@ -87,10 +87,10 @@ stillgate autoupdate on
 2. 如果确实与 Stillgate 有关，选择 **操作 → 在设备上允许**，然后重新打开 Stillgate。
 3. 请向微软报告误报，以便为所有人修复：
    **https://www.microsoft.com/en-us/wdsi/filesubmission** → 选择 *Software developer* 或 *Home customer* →
-   上传 `Stillgate-Windows-Setup.exe` → 选择 *Incorrectly detected as malware*。
+   上传 `Stillgate-2.0.0-Windows-Setup.exe` → 选择 *Incorrectly detected as malware*。
 4. 其他杀毒软件（火绒、360、腾讯电脑管家、卡巴斯基等）可能有 “hosts 文件保护” 选项 —— 请允许 Stillgate 或关闭该选项。
 
-你可以确认下载的是原始文件：将 `Get-FileHash .\Stillgate-Windows-Setup.exe` 的结果与 Releases 页面上的
+你可以确认下载的是原始文件：将 `Get-FileHash .\Stillgate-2.0.0-Windows-Setup.exe` 的结果与 Releases 页面上的
 `SHA256SUMS.txt` 比对。安装程序由 GitHub 根据公开的源代码自动构建，每次发布前都会用 Microsoft Defender 扫描。
 
 **仍然看到广告**

@@ -21,14 +21,14 @@
 
 ## 1. التنزيل
 
-نزّل **[Stillgate-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe)**
+نزّل **[Stillgate-2.0.0-Windows-Setup.exe](https://github.com/Mr-OpenR/Stillgate/releases/latest)**
 (أو من [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest)).
 
 > تقوم بالترقية من الإصدار 1.0 / 1.1 (`Stillgate-Windows.exe`)؟ احذف الملف القديم وثبّت هذا. تبقى إعداداتك محفوظة.
 
 ## 2. التثبيت
 
-1. انقر نقرًا مزدوجًا على **Stillgate-Windows-Setup.exe**.
+1. انقر نقرًا مزدوجًا على **Stillgate-2.0.0-Windows-Setup.exe**.
 2. إذا ظهرت **«قام Windows بحماية جهاز الكمبيوتر» (SmartScreen)**، انقر **مزيد من المعلومات ← تشغيل على أي حال**.
    (تظهر للبرامج الجديدة غير الموقّعة بشهادة شركة مدفوعة).
 3. **«هل تريد السماح لهذا التطبيق بإجراء تغييرات على جهازك؟»** ← **نعم**.
@@ -90,10 +90,10 @@ stillgate autoupdate on
 2. إذا كان التنبيه يخص Stillgate، اختر **الإجراءات ← السماح على الجهاز**، ثم افتح Stillgate مرة أخرى.
 3. أبلغ مايكروسوفت عن الإنذار الخاطئ ليتم إصلاحه للجميع:
    **https://www.microsoft.com/en-us/wdsi/filesubmission** ← *Software developer* أو *Home customer* ← ارفع
-   `Stillgate-Windows-Setup.exe` ← اختر *Incorrectly detected as malware*.
+   `Stillgate-2.0.0-Windows-Setup.exe` ← اختر *Incorrectly detected as malware*.
 4. برامج الحماية الأخرى (Avast و Kaspersky و Norton…) قد يكون فيها خيار «حماية ملف hosts» — اسمح لـ Stillgate أو أوقف هذا الخيار.
 
-يمكنك التأكد أن الملف الذي نزّلته هو الأصلي: قارن ناتج `Get-FileHash .\Stillgate-Windows-Setup.exe` مع `SHA256SUMS.txt`
+يمكنك التأكد أن الملف الذي نزّلته هو الأصلي: قارن ناتج `Get-FileHash .\Stillgate-2.0.0-Windows-Setup.exe` مع `SHA256SUMS.txt`
 في صفحة الإصدارات. يُبنى المثبّت تلقائيًا بواسطة GitHub من الكود المصدري المنشور، ويُفحص كل إصدار ببرنامج Microsoft Defender قبل نشره.
 
 **ما زالت الإعلانات تظهر**

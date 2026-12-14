@@ -24,9 +24,9 @@ Nothing runs in the background. Your own hosts entries are kept, and turning it 
 Check your Mac: Apple menu  → **About This Mac** → *Chip* (Apple M1/M2/M3/M4…) or *Processor* (Intel).
 
 - **Apple Silicon (M1, M2, M3, M4…):**
-  [Stillgate-macOS-AppleSilicon.zip](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-AppleSilicon.zip)
+  [Stillgate-2.0.0-macOS-AppleSilicon.zip](https://github.com/Mr-OpenR/Stillgate/releases/latest)
 - **Intel:**
-  [Stillgate-macOS-Intel.zip](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-Intel.zip)
+  [Stillgate-2.0.0-macOS-Intel.zip](https://github.com/Mr-OpenR/Stillgate/releases/latest)
 
 ### 2. Install
 
@@ -110,7 +110,7 @@ Your original hosts file is saved at `/Library/Application Support/Stillgate/hos
 
 ## Way B — DNS profile (no app)
 
-1. Download **[Stillgate-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig)**.
+1. Download **[Stillgate-2.0.0-iOS-Mac.mobileconfig](https://github.com/Mr-OpenR/Stillgate/releases/latest)**.
 2. Double-click the file. macOS says *"Profile installation — review the profile in System Settings"*.
 3. Open **System Settings → General → Device Management** (macOS 13+) or **System Preferences → Profiles** (macOS 11–12).
 4. Double-click **Stillgate Ad Blocker** → **Install…** → enter your password.

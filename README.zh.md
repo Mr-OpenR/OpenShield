@@ -21,13 +21,13 @@ Stillgate 在**整个系统范围内**拦截广告、跟踪器和已知恶意网
 
 | 设备 | 文件 | 使用指南 |
 |---|---|---|
-| 📱 安卓手机 / 平板（5.0+） | [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk) | [中文](docs/zh/android.md) · [English](docs/en/android.md) · [العربية](docs/ar/android.md) |
-| 📺 安卓电视 / Google TV / Fire TV | 同一个 [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk) | [中文](docs/zh/android-tv.md) · [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) |
-| 🟥 华为 / 鸿蒙 2–4 · 纯血鸿蒙 NEXT | 同一个 [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk)（NEXT：免安装方案） | [中文](docs/zh/harmonyos.md) · [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) |
-| 🍎 iPhone / iPad（iOS 14+） | [**Stillgate-iOS-Mac.mobileconfig**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig)（用 Safari 打开） | [中文](docs/zh/ios.md) · [English](docs/en/ios.md) · [العربية](docs/ar/ios.md) |
-| 🪟 Windows 10 / 11（64 位） | [**Stillgate-Windows-Setup.exe**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe) | [中文](docs/zh/windows.md) · [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) |
-| 💻 Mac（macOS 11+） | [**Apple 芯片**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-AppleSilicon.zip) · [**Intel**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-Intel.zip) | [中文](docs/zh/macos.md) · [English](docs/en/macos.md) · [العربية](docs/ar/macos.md) |
-| 🐧 Linux（64 位 x86） | [**Stillgate-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Linux-x86_64.tar.gz) | [中文](docs/zh/linux.md) · [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) |
+| 📱 安卓手机 / 平板（5.0+） | [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [中文](docs/zh/android.md) · [English](docs/en/android.md) · [العربية](docs/ar/android.md) |
+| 📺 安卓电视 / Google TV / Fire TV | 同一个 [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [中文](docs/zh/android-tv.md) · [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) |
+| 🟥 华为 / 鸿蒙 2–4 · 纯血鸿蒙 NEXT | 同一个 [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest)（NEXT：免安装方案） | [中文](docs/zh/harmonyos.md) · [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) |
+| 🍎 iPhone / iPad（iOS 14+） | [**Stillgate-2.0.0-iOS-Mac.mobileconfig**](https://github.com/Mr-OpenR/Stillgate/releases/latest)（用 Safari 打开） | [中文](docs/zh/ios.md) · [English](docs/en/ios.md) · [العربية](docs/ar/ios.md) |
+| 🪟 Windows 10 / 11（64 位） | [**Stillgate-2.0.0-Windows-Setup.exe**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [中文](docs/zh/windows.md) · [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) |
+| 💻 Mac（macOS 11+） | [**Apple 芯片**](https://github.com/Mr-OpenR/Stillgate/releases/latest) · [**Intel**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [中文](docs/zh/macos.md) · [English](docs/en/macos.md) · [العربية](docs/ar/macos.md) |
+| 🐧 Linux（64 位 x86） | [**Stillgate-2.0.0-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [中文](docs/zh/linux.md) · [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) |
 
 所有文件都在 [Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest)，
 由 GitHub Actions 根据本仓库源代码自动构建，并附带 SHA-256 校验值。

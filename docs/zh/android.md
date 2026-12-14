@@ -11,10 +11,10 @@
 
 在手机上用 Chrome（或任何浏览器）打开以下链接：
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 或打开 [Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest)，点击
-`Stillgate-Android.apk`。如果浏览器提示 *“此类文件可能会损害您的设备”*，点击 **仍然下载**。
+`Stillgate-2.0.0-Android.apk`。如果浏览器提示 *“此类文件可能会损害您的设备”*，点击 **仍然下载**。
 本应用是开源的，所有不是来自应用商店的应用都会出现这个提示。
 
 ## 2. 安装

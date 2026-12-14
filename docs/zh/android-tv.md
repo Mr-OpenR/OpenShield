@@ -2,7 +2,7 @@
 
 **[English](../en/android-tv.md) · [العربية](../ar/android-tv.md) · [中文](android-tv.md)**
 
-与手机相同的应用（`Stillgate-Android.apk`）可以在 **Android TV**、**Google TV**、
+与手机相同的应用（`Stillgate-2.0.0-Android.apk`）可以在 **Android TV**、**Google TV**、
 **Chromecast with Google TV**、**NVIDIA Shield**、**小米盒子 / 小米电视棒**、**Amazon Fire TV**
 （Fire OS 基于 Android）以及各类电视盒子上运行。它带有电视主屏幕横幅，并且完全支持遥控器操作。
 
@@ -27,14 +27,14 @@
 1. 在电视上从 Google Play 商店 / Amazon 应用商店安装 **Downloader**（AFTVnews 出品）。
 2. 打开后在 URL 输入框中输入：
 
-   `https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk`
+   `https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 3. 选择 **Go**。下载完成后选择 **安装**，然后 **打开**。
 
 ### 方法 B：U 盘
 
 1. 在电脑上从 [Releases 发布页面](https://github.com/Mr-OpenR/Stillgate/releases/latest)
-   下载 `Stillgate-Android.apk`，复制到 U 盘。
+   下载 `Stillgate-2.0.0-Android.apk`，复制到 U 盘。
 2. 把 U 盘插到电视上，打开文件管理器（如 **File Commander**、**X-plore**、**FX File Explorer** 或电视自带的文件管理），
    打开 APK → **安装**。
 

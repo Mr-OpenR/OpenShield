@@ -21,7 +21,7 @@ Stillgate does **not** need Google services, so it works on Huawei phones withou
 
 Open this link in **Huawei Browser** (or any browser):
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 ### 2. Allow the installation
 

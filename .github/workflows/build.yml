@@ -11,9 +11,24 @@ permissions:
   contents: write
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      v: ${{ steps.v.outputs.v }}
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: echo "v=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+
   android:
     name: Android (phones, tablets, Android TV)
     runs-on: ubuntu-latest
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -41,15 +56,18 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../dist
-          cp app/build/outputs/apk/release/*.apk ../dist/Stillgate-Android.apk
+          cp app/build/outputs/apk/release/*.apk "../dist/Stillgate-$V-Android.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: dist/Stillgate-Android.apk
+          path: dist/Stillgate-${{ needs.version.outputs.v }}-Android.apk
 
   windows:
     name: Windows
     runs-on: windows-latest
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6   # only used to download pywebview wheels for Windows
@@ -113,7 +131,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          Start-Process dist\Stillgate-Windows-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon" -Wait
+          Start-Process "dist\Stillgate-$env:V-Windows-Setup.exe" -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon" -Wait
           $app = "$env:ProgramFiles\Stillgate"
           & "$app\python\python.exe" "$app\stillgate.py" version
           & "$app\stillgate.cmd" status
@@ -126,7 +144,7 @@ jobs:
           $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
           if (-not (Test-Path $mp)) { Write-Host "Defender not available on this runner"; exit 0 }
           & $mp -SignatureUpdate | Out-Host
-          & $mp -Scan -ScanType 3 -File "$PWD\dist\Stillgate-Windows-Setup.exe" -DisableRemediation | Out-Host
+          & $mp -Scan -ScanType 3 -File "$PWD\dist\Stillgate-$env:V-Windows-Setup.exe" -DisableRemediation | Out-Host
           $code = $LASTEXITCODE
           Write-Host "Defender exit code: $code (0 = no threats, 2 = threat found)"
           if ($code -eq 2) { throw "Microsoft Defender reported a threat" }
@@ -134,11 +152,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/Stillgate-Windows-Setup.exe
+          path: dist/Stillgate-${{ needs.version.outputs.v }}-Windows-Setup.exe
 
   linux:
     name: Linux
     runs-on: ubuntu-22.04   # older base = works on more distributions
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -159,7 +180,7 @@ jobs:
           grep -q "Stillgate START" test-hosts
           sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" ./dist/stillgate disable
           ! grep -q "Stillgate START" test-hosts
-          PKG=Stillgate-Linux-x86_64
+          PKG="Stillgate-$V-Linux-x86_64"
           mkdir -p "$PKG"
           cp dist/stillgate stillgate.py blocklist_builtin.txt icon256.png \
              linux/install.sh linux/uninstall.sh linux/stillgate.desktop "$PKG/"
@@ -170,7 +191,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: dist/Stillgate-Linux-x86_64.tar.gz
+          path: dist/Stillgate-${{ needs.version.outputs.v }}-Linux-x86_64.tar.gz
 
   macos:
     name: macOS (${{ matrix.arch }})
@@ -183,6 +204,9 @@ jobs:
           - runner: macos-15-intel
             arch: Intel
     runs-on: ${{ matrix.runner }}
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -208,17 +232,20 @@ jobs:
           sudo STILLGATE_HOSTS="$PWD/test-hosts" STILLGATE_DATA="$PWD/test-data" "$BIN" disable
           ! grep -q "Stillgate START" test-hosts
           mkdir -p ../dist
-          ditto -c -k --keepParent dist/Stillgate.app "../dist/Stillgate-macOS-${{ matrix.arch }}.zip"
+          ditto -c -k --keepParent dist/Stillgate.app "../dist/Stillgate-$V-macOS-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-${{ matrix.arch }}
-          path: dist/Stillgate-macOS-${{ matrix.arch }}.zip
+          path: dist/Stillgate-${{ needs.version.outputs.v }}-macOS-${{ matrix.arch }}.zip
 
   adblocktest:
     name: AdBlockTest (without and with Stillgate)
     # Credit: AdBlockTest by TurtleCute (Turtlecute33/adblocktest). The live page is visited; its code is not copied.
     runs-on: ubuntu-22.04
     continue-on-error: true      # a test site outage must not block a release
+    needs: version
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -254,8 +281,10 @@ jobs:
     # Runs for a pushed tag v*, or for a commit on main whose message contains [release]
     # (the tag is then created from the VERSION file).
     if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
-    needs: [android, windows, linux, macos, adblocktest]
+    needs: [version, android, windows, linux, macos, adblocktest]
     runs-on: ubuntu-latest
+    env:
+      V: ${{ needs.version.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -263,7 +292,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Add iPhone / iPad / Mac profile
-        run: cp apple/Stillgate-iOS-Mac.mobileconfig dist/
+        run: cp apple/Stillgate-iOS-Mac.mobileconfig "dist/Stillgate-$V-iOS-Mac.mobileconfig"
       - name: AdBlockTest results (screenshots and text)
         continue-on-error: true
         uses: actions/download-artifact@v5
@@ -272,9 +301,9 @@ jobs:
           path: adblocktest
       - name: Name the AdBlockTest files
         run: |
-          [ -f adblocktest/without/screenshot.png ] && cp adblocktest/without/screenshot.png dist/AdBlockTest-without-Stillgate.png || true
-          [ -f adblocktest/with/screenshot.png ] && cp adblocktest/with/screenshot.png dist/AdBlockTest-with-Stillgate.png || true
-          cat adblocktest/without/results.md adblocktest/with/results.md > dist/AdBlockTest-results.md 2>/dev/null || true
+          [ -f adblocktest/without/screenshot.png ] && cp adblocktest/without/screenshot.png "dist/AdBlockTest-$V-without-Stillgate.png" || true
+          [ -f adblocktest/with/screenshot.png ] && cp adblocktest/with/screenshot.png "dist/AdBlockTest-$V-with-Stillgate.png" || true
+          cat adblocktest/without/results.md adblocktest/with/results.md > "dist/AdBlockTest-$V-results.md" 2>/dev/null || true
           ls dist
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt

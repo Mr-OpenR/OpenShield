@@ -2,7 +2,7 @@
 
 **[English](android-tv.md) · [العربية](../ar/android-tv.md) · [中文](../zh/android-tv.md)**
 
-The same app as for phones (`Stillgate-Android.apk`) works on **Android TV**, **Google TV**,
+The same app as for phones (`Stillgate-2.0.0-Android.apk`) works on **Android TV**, **Google TV**,
 **Chromecast with Google TV**, **NVIDIA Shield**, **Xiaomi Mi Box / Mi TV Stick**, **Amazon Fire TV**
 (Fire OS is based on Android) and TV boxes. It has a TV home-screen banner and works fully with the remote.
 
@@ -25,13 +25,13 @@ The same app as for phones (`Stillgate-Android.apk`) works on **Android TV**, **
 1. Install **Downloader** (by AFTVnews) from the Google Play Store / Amazon Appstore on your TV.
 2. Open it and type this address in the URL box:
 
-   `https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk`
+   `https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 3. Select **Go**. When the download finishes select **Install**, then **Open**.
 
 ### Way B: USB stick
 
-1. On a computer, download `Stillgate-Android.apk` from the
+1. On a computer, download `Stillgate-2.0.0-Android.apk` from the
    [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest) and copy it to a USB stick.
 2. Plug the stick into the TV, open a file manager (e.g. **File Commander**, **X-plore**, **FX File Explorer**)
    and open the APK → **Install**.

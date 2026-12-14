@@ -22,13 +22,13 @@ The app is available in **English, Arabic and Chinese**.
 
 | Device | File | Guide |
 |---|---|---|
-| 📱 Android phone / tablet (5.0+) | [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk) | [English](docs/en/android.md) · [العربية](docs/ar/android.md) · [中文](docs/zh/android.md) |
-| 📺 Android TV / Google TV / Fire TV | same [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk) | [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) · [中文](docs/zh/android-tv.md) |
-| 🟥 Huawei / HarmonyOS 2–4 · HarmonyOS NEXT | same [**Stillgate-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk) (NEXT: no-install method) | [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) · [中文](docs/zh/harmonyos.md) |
-| 🍎 iPhone / iPad (iOS 14+) | [**Stillgate-iOS-Mac.mobileconfig**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-iOS-Mac.mobileconfig) (open in Safari) | [English](docs/en/ios.md) · [العربية](docs/ar/ios.md) · [中文](docs/zh/ios.md) |
-| 🪟 Windows 10 / 11 (64-bit) | [**Stillgate-Windows-Setup.exe**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Windows-Setup.exe) | [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) · [中文](docs/zh/windows.md) |
-| 💻 Mac (macOS 11+) | [**Apple Silicon**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-AppleSilicon.zip) · [**Intel**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-macOS-Intel.zip) | [English](docs/en/macos.md) · [العربية](docs/ar/macos.md) · [中文](docs/zh/macos.md) |
-| 🐧 Linux (64-bit x86) | [**Stillgate-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Linux-x86_64.tar.gz) | [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) · [中文](docs/zh/linux.md) |
+| 📱 Android phone / tablet (5.0+) | [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [English](docs/en/android.md) · [العربية](docs/ar/android.md) · [中文](docs/zh/android.md) |
+| 📺 Android TV / Google TV / Fire TV | same [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [English](docs/en/android-tv.md) · [العربية](docs/ar/android-tv.md) · [中文](docs/zh/android-tv.md) |
+| 🟥 Huawei / HarmonyOS 2–4 · HarmonyOS NEXT | same [**Stillgate-2.0.0-Android.apk**](https://github.com/Mr-OpenR/Stillgate/releases/latest) (NEXT: no-install method) | [English](docs/en/harmonyos.md) · [العربية](docs/ar/harmonyos.md) · [中文](docs/zh/harmonyos.md) |
+| 🍎 iPhone / iPad (iOS 14+) | [**Stillgate-2.0.0-iOS-Mac.mobileconfig**](https://github.com/Mr-OpenR/Stillgate/releases/latest) (open in Safari) | [English](docs/en/ios.md) · [العربية](docs/ar/ios.md) · [中文](docs/zh/ios.md) |
+| 🪟 Windows 10 / 11 (64-bit) | [**Stillgate-2.0.0-Windows-Setup.exe**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [English](docs/en/windows.md) · [العربية](docs/ar/windows.md) · [中文](docs/zh/windows.md) |
+| 💻 Mac (macOS 11+) | [**Apple Silicon**](https://github.com/Mr-OpenR/Stillgate/releases/latest) · [**Intel**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [English](docs/en/macos.md) · [العربية](docs/ar/macos.md) · [中文](docs/zh/macos.md) |
+| 🐧 Linux (64-bit x86) | [**Stillgate-2.0.0-Linux-x86_64.tar.gz**](https://github.com/Mr-OpenR/Stillgate/releases/latest) | [English](docs/en/linux.md) · [العربية](docs/ar/linux.md) · [中文](docs/zh/linux.md) |
 
 All files are on the [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest), built automatically
 from this source code by GitHub Actions, with SHA-256 checksums.

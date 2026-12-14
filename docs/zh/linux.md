@@ -17,9 +17,9 @@ deepin、统信 UOS、openKylin 等发行版（64 位 x86）。免费，MIT 许�
 
 ```bash
 cd ~/Downloads
-wget https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Linux-x86_64.tar.gz
-tar -xzf Stillgate-Linux-x86_64.tar.gz
-cd Stillgate-Linux-x86_64
+wget https://github.com/Mr-OpenR/Stillgate/releases/latest
+tar -xzf Stillgate-2.0.0-Linux-x86_64.tar.gz
+cd Stillgate-2.0.0-Linux-x86_64
 sudo ./install.sh
 ```
 
@@ -102,7 +102,7 @@ sudo python3 stillgate.py enable
 ## 6. 完全卸载
 
 ```bash
-cd ~/Downloads/Stillgate-Linux-x86_64
+cd ~/Downloads/Stillgate-2.0.0-Linux-x86_64
 sudo ./uninstall.sh
 ```
 

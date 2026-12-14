@@ -11,10 +11,10 @@ No root, no account, free forever (MIT License). Works on Android 5.0 and newer.
 
 On your phone, open this link in Chrome (or any browser):
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 Or go to the [Releases page](https://github.com/Mr-OpenR/Stillgate/releases/latest) and tap
-`Stillgate-Android.apk`. If the browser warns *"This type of file can harm your device"*, tap **Download anyway**.
+`Stillgate-2.0.0-Android.apk`. If the browser warns *"This type of file can harm your device"*, tap **Download anyway**.
 The app is open source; the warning appears for every app that is not from the Play Store.
 
 ## 2. Install

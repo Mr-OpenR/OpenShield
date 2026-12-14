@@ -13,10 +13,10 @@
 
 افتح هذا الرابط على هاتفك في Chrome (أو أي متصفح):
 
-**https://github.com/Mr-OpenR/Stillgate/releases/latest/download/Stillgate-Android.apk**
+**https://github.com/Mr-OpenR/Stillgate/releases/latest
 
 أو ادخل إلى [صفحة الإصدارات](https://github.com/Mr-OpenR/Stillgate/releases/latest) واضغط على
-`Stillgate-Android.apk`. إذا ظهر تحذير *«هذا النوع من الملفات قد يضر جهازك»* فاضغط **تنزيل على أي حال**.
+`Stillgate-2.0.0-Android.apk`. إذا ظهر تحذير *«هذا النوع من الملفات قد يضر جهازك»* فاضغط **تنزيل على أي حال**.
 التطبيق مفتوح المصدر، وهذا التحذير يظهر لكل تطبيق لا يأتي من متجر Play.
 
 ## 2. التثبيت
